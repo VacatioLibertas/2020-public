@@ -888,7 +888,7 @@ button.ev-op:hover,button.ev-op:focus-visible,.ev-op.ask{outline:4px solid var(-
 .ev-ops.many .ev-tx{padding:4px 16px}.ev-ops.many .ev-tx b{font:600 17px/1.2 var(--f-ui);padding-right:86px}.ev-ops.many .ev-pr{position:absolute;right:12px;top:50%;transform:translateY(-50%);margin:0}.ev-ops.many .ev-tx small{margin-top:2px;font-size:14px;line-height:1.25}
 .ev-ops.many .ask .ev-tx b{display:none}.ev-ops.many .ev-yn{margin-top:4px;gap:6px}.ev-ops.many .ev-yn .btn{min-height:26px;padding:1px 9px;font-size:14px}
 .ev-ft{display:flex;align-items:center;justify-content:space-between;gap:20px}
-#dossier .ev-ft p{margin:0;font:400 16px/1.35 var(--f-ui);color:var(--ink-2)}.ev-ft b{color:var(--ink)}.ev-ft b.soon{color:var(--alarm)}
+#dossier .ev-ft p{margin:0;font:400 16px/1.35 var(--f-ui);color:var(--ink-2)}.ev-end{display:flex;gap:10px;flex:none}.ev-ft b{color:var(--ink)}.ev-ft b.soon{color:var(--alarm)}
 .ev-ft .btn{min-width:124px;min-height:44px;font-size:16px;font-weight:600}.ev-ft .btn:not(.play){border:2px solid var(--ink);border-radius:var(--pill);background:none}
 
 .ev-res{min-height:0;overflow:hidden;padding:0 4px 0 0}
@@ -1369,7 +1369,7 @@ nav.l3tabs .l3tab,html .l4tabs button[aria-pressed]{font-weight:600}
     <p class="kicker" id="menuChapter">Season One · Winter · January 16 to March 13, 2020</p>
     <h2 id="menuTitle">The Long 2020</h2>
     <p class="who">You are <b>the Democratic Party</b></p>
-    <p class="note">Version 2026-12-23 · 6a783a9</p>
+    <p class="note">Version 2026-12-23 · f75761b</p>
     <p class="note" id="menuDate"></p>
     <div class="menulist">
       <button class="btn play" data-menu="resume" id="menuResume">Resume</button>
@@ -13857,7 +13857,7 @@ document.querySelectorAll(".ln[data-golines]").forEach(b=>b.onclick=()=>openPart
 
  
 const PLACE=Object.fromEntries(PLACES.map(x=>[x.id,x]));
-const placeOpen=pl=>!S.places[pl.id]&&S.t>=T(pl.from)&&S.t<placeTo(pl)&&(!pl.cond||pl.cond(S));
+const placeOpen=pl=>!S.places[pl.id]&&!(S.passed&&S.passed[pl.id])&&S.t>=T(pl.from)&&S.t<placeTo(pl)&&(!pl.cond||pl.cond(S));
 const availPlaces=()=>PLACES.filter(placeOpen);
 const placeState=pl=>CITIES[pl.loc]?CITIES[pl.loc].st:pl.loc;
 const placeName=pl=>CITIES[pl.loc]?CITIES[pl.loc].n:(states.find(f=>ABBR[f.id]===pl.loc)||{properties:{name:pl.loc}}).properties.name;
@@ -13870,6 +13870,8 @@ function placeOptLock(o){ if(o.req){const r=o.req(S,{inRace,momOf}); if(r) retur
  
  
 function moderateFav(){const w=laneWeights("mod"), c=S.commit&&S.commit.kind==="cand"?S.commit.k:null; return c&&LANE[c]==="mod"&&inRace(c,S.t)?c:Object.keys(w).sort((a,b)=>w[b]-w[a])[0]}
+ 
+function placePass(id){ (S.passed=S.passed||{})[id]=true; }
 function placeAct(id,idx){
   const pl=PLACE[id], o=pl.options[idx]; if(placeOptLock(o)) return;
   let text=o.text, fx={...(o.fx||{})}, flags=o.flags, react=o.react||[], outcome=null;
@@ -15444,7 +15446,7 @@ function indHot(key){ const s=indSeries(key), l=s[s.length-1]; if(!l) return fal
 const dossier=document.getElementById("dossier"), dbox=document.getElementById("dossierBox");
 let lastFocus=null;
  
-function closeDossier(){const id=S.open, st=id&&(id.startsWith("p:")?S.places[id.slice(2)]:S.dec[id]), resume=!!id&&S.resumeFor===id&&st&&st.status==="done";
+function closeDossier(){const id=S.open, st=id&&(id.startsWith("p:")?S.places[id.slice(2)]||(S.passed&&S.passed[id.slice(2)]&&{status:"done"}):S.dec[id]), resume=!!id&&S.resumeFor===id&&st&&st.status==="done";
   dossier.hidden=true; S.open=null; S.resumeFor=null; renderAll(); if(lastFocus&&lastFocus.focus) lastFocus.focus();
   if(resume && !S.ended) setPlaying(true);}
 
@@ -19043,9 +19045,11 @@ function l2Op(o,ask){ const pr=o.price.length?`<span class="ev-pr">${esc(o.price
 function l2Draw(){ const n=L2.ops.length, many=n>4;
   dbox.innerHTML=`<div class="ev">${l2Side(L2.who?`<p class="ev-who">${esc(L2.who)}</p>`:"",`<p class="ev-body">${esc(L2.body)}</p>`)}
     <section class="ev-r"><div class="ev-ops ${many?"many":"n"+n}${!many&&L2.ops.every(o=>!o.ph.length)?" plain":""}" role="group" aria-label="Choices">${L2.ops.map(o=>l2Op(o)).join("")}</div>
-    <div class="ev-ft"><p>${L2.foot}</p><button type="button" class="btn" id="dLater">${esc(L2.later)}</button></div></section></div>`;
+    <div class="ev-ft"><p>${L2.foot}</p><span class="ev-end">${L2.no?`<button type="button" class="btn" id="dNo">No</button>`:""}<button type="button" class="btn" id="dLater">${esc(L2.later)}</button></span></div></section></div>`;
   dossier.hidden=false; l2Since=performance.now(); hideExplanation();
-  document.getElementById("dLater").onclick=closeDossier; l2Fit(); document.getElementById("dTitle").focus({preventScroll:true}); renderTop(); }
+  document.getElementById("dLater").onclick=closeDossier;
+  if(L2.no) document.getElementById("dNo").onclick=()=>{ if(performance.now()-l2Since<350) return; L2.no(); closeDossier(); renderAll(); };
+  l2Fit(); document.getElementById("dTitle").focus({preventScroll:true}); renderTop(); }
  
 function l2Fit(){ const ev=dbox.querySelector(".ev"); if(!ev) return; ev.classList.remove("s1","s2","s3","p1","p2","p3");
   const R=()=>[...ev.querySelectorAll(".ev-tx,.ev-res")].some(e=>e.scrollHeight>e.clientHeight+1), P=()=>{ const l=ev.querySelector(".ev-l"), p=ev.querySelector(".ev-pic"); return l.scrollHeight>l.clientHeight+1||p.clientHeight<l.clientHeight*.34; };
@@ -19085,7 +19089,7 @@ function openPlace(id){
   if(S.playing) S.resumeFor="p:"+id; else if(S.resumeFor!=="p:"+id) S.resumeFor=null;
   S.open="p:"+id; S.playing=false; clearTimeout(timer); lastFocus=document.activeElement;
   const ops=pl.options.map((o,i)=>{ const c=l2Cost(o.cost||{}), u=o.dice||o.later||o.odds; return {i,label:o.label,price:[...(c.length?c:["free"]),...(u?["uncertain"]:[])],lock:placeOptLock(o),ask:l2Pay(c),tip:`data-place-option="${id}|${i}"`,ph:[],lines:[]}; });
-  L2={id:"p:"+id,art:l2Art({id,cat:pl.cat,loc:pl.loc}),tag:placeName(pl),title:pl.title,who:pl.holder,body:pl.body,record:pl.record,ops,later:"Not now",
+  L2={id:"p:"+id,art:l2Art({id,cat:pl.cat,loc:pl.loc}),tag:placeName(pl),title:pl.title,who:pl.holder,body:pl.body,record:pl.record,ops,later:"Decide later",no:()=>placePass(id),
     foot:`<b>${l2Left(placeTo(pl))}</b> Open until ${fmtShort(placeTo(pl))}. One chance.`,pick:i=>{ placeAct(id,i); if(S.places[id]) showPlaceResult(id); }};
   l2Draw();
 }
@@ -19362,7 +19366,7 @@ function pandemicScreen(){ if(!["cases","governors","compacts"].includes(S.sub.p
   const sub=S.sub.pandemic, ser=casesSeries(), l=ser[ser.length-1]||{c:0,d:0,rc:0,rd:0}, p=covidPace(), sh=Math.round(WM.share(S.t)*100), A=alarms().pandemic, vs=(a,b)=>SHOW20&&b&&Math.abs(a/b-1)>=.005?`2020: ${nf.format(b)}`:"", inf=WM.infShare(), ir=WM.infShare(true);
   const tabs=l4Tabs([['data-sub="cases"',"The count",sub==="cases"],['data-sub="governors"',"The governors",sub==="governors"],['data-sub="compacts" data-tip7="The states that move together, and what the party asks of them."',"The compacts",sub==="compacts"]]);
   if(sub==="cases"){ const f=(k,lab,val,q,hot,warn)=>l4Fig(`data-l4cv="${k}" data-covid-stat="${lab}"`,lab,val,q,L4.cv===k,hot,warn), nc=WM.crowded().length;
-    return `<div class="l4">${l4Head(l.c?`${nf.format(l.c)} cases, ${nf.format(l.d)} dead`:"No confirmed cases yet",WM.recordLine()||(l.c?"Confirmed cases and deaths, by the New York Times's count.":"The first American case has not been found."),tabs)}
+    return `<div class="l4">${l4Head(l.c?`${nf.format(l.c)} cases, ${nf.format(l.d)} dead`:"No confirmed cases yet",WM.recordLine()||(l.c?"Confirmed cases and deaths, as counted by Johns Hopkins University.":"The first American case has not been found."),tabs)}
      <div class="l4figrow" style="--k:6">${f("nc","New cases a day",nf.format(Math.round(p.c)),"a week's average",p.c>=35000,p.d<1000?A[0]:"")}${f("c","Confirmed cases",nf.format(l.c),vs(l.c,l.rc))}${f("nd","Deaths a day",nf.format(Math.round(p.d)),"a week's average",p.d>=1000,A[0])}${f("d","Deaths",nf.format(l.d),vs(l.d,l.rd))}${f("inf","Ever infected",Math.round(inf*100)+"%",SHOW20&&Math.abs(inf-ir)>=.005?`2020: ${Math.round(ir*100)}%`:"an estimate")}<div class="l4fig${nc>=5?" hot":""}" tabindex="0" data-covid-stat="Crowded hospitals"><span>Crowded hospitals</span><b>${nc>=5?`<i aria-label="Alarm">!</i>`:""}${nc}</b><em>${nc===1?"state":"states"}</em></div></div>
      <div class="l4split"><section><h3><span>${{nc:"New cases a day",c:"Confirmed cases",nd:"Deaths a day",d:"Deaths",inf:"Americans ever infected"}[L4.cv]}</span></h3><div class="l4chart" id="l4chart"></div></section>${l4States()}</div></div>`; }
   const d=l4Gov(), gov=sub==="governors", cap=S.ch<2?"Not yet. The orders have not begun.":"";
@@ -20181,7 +20185,7 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&UXSEG.ddopen&&docu
 function goFull(){ const d=document, e=d.documentElement; if(d.fullscreenElement||!e.requestFullscreen) return;
   try{ e.requestFullscreen({navigationUI:"hide"}).catch(()=>{}); }catch{   } }
 window.goFull=goFull;
-const F4_VERSION="2026-12-23 · 6a783a9";
+const F4_VERSION="2026-12-23 · f75761b";
  
  
  
@@ -20347,7 +20351,7 @@ Object.assign(window.__L2020,{money:{dncMonth,planOf,planSet,planRec,moneyCauses
             </div>
           </div>
           <div class="fd-map" id="fdMap"></div>
-          <div class="fd-footer"><button type="button" data-credits="1">Credits</button>Version 2026-12-23 · 6a783a9</div>
+          <div class="fd-footer"><button type="button" data-credits="1">Credits</button>Version 2026-12-23 · f75761b</div>
         </section>
         <section id="fdSettingsPage" class="fd-settings" hidden>
           <h2 id="fdSettingsHeading">Settings</h2><p class="fd-intro">Changes apply immediately and are remembered in this browser.</p>
