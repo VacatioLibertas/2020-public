@@ -1,5 +1,14 @@
 Licences for material inside index.html. Photographs, portraits and recordings are credited in the game: Credits, on the title screen.
 
+=== Cases and deaths ===
+
+COVID-19 Data Repository by the Center for Systems Science and Engineering (CSSE) at Johns Hopkins University,
+https://github.com/CSSEGISandData/COVID-19. Copyright Johns Hopkins University 2020. Licensed under Creative Commons
+Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/. Changed for the game: summed by state and
+by city county, stored as daily changes, and scaled by the game's own model of the pandemic.
+Dong E, Du H, Gardner L. An interactive web-based dashboard to track COVID-19 in real time. Lancet Infect Dis.
+2020;20(5):533-534.
+
 === Typefaces ===
 
 DM Sans: Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
