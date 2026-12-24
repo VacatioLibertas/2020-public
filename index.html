@@ -1034,7 +1034,7 @@ button.ev-op:hover,button.ev-op:focus-visible,.ev-op.ask{outline:4px solid var(-
 
 .l4body.gv>*{height:auto}
 .gv h5{margin:0 0 6px;font:700 15px/20px var(--f-ui);border:0}.gv h5 em{margin-left:10px;font:400 13px var(--f-ui);color:var(--ink-3)}
-.gv .gvline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.gv .gvline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .gv .gvline>div{box-sizing:border-box;height:142px;border:1px solid var(--edge-2);border-radius:var(--sq,4px);background:var(--card,#fff);padding:6px 10px}
 .gv h6{margin:0 0 3px;font:600 17px/22px var(--f-title)}
 .gv .gvline button{display:flex;gap:8px;align-items:center;width:100%;height:32px;margin-top:3px;padding:0 8px;border:1px solid var(--rule);border-radius:var(--sq,4px);background:none;color:var(--ink);text-align:left;cursor:pointer}
@@ -1044,17 +1044,18 @@ button.ev-op:hover,button.ev-op:focus-visible,.ev-op.ask{outline:4px solid var(-
 .gv .gvline button[aria-disabled="true"],.gv .gvdeal button[aria-disabled="true"]{cursor:default}.gv .gvline button[aria-disabled="true"] b{color:var(--ink-3)}
 .gv .gvline button[aria-pressed="true"][aria-disabled="true"] b{color:var(--card,#fff)}
 .gv .gvchips{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px;margin-bottom:12px}
-.gv .gvchips button{height:42px;padding:0;border:1px solid var(--edge-2);border-radius:var(--sq,4px);background:var(--card,#fff);color:var(--ink);cursor:pointer;overflow:hidden}
-.gv .gvchips b{display:block;font:700 14px/22px var(--f-ui)}.gv .gvchips span{display:block;font:400 10.5px/13px var(--f-ui);color:var(--ink-3);white-space:nowrap}
-.gv .gvchips .yes{background:var(--ink);border-color:var(--ink);color:var(--card,#fff)}.gv .gvchips .yes span{color:var(--card,#fff)}
-.gv .gvchips .no{border:2px solid var(--crit)}.gv .gvchips .no b,.gv .gvchips .no span{color:var(--crit)}
-.gv .gvchips .open{border-style:dashed}
+.gv .gvchips button{height:42px;padding:0;border:3px solid var(--edge-2);border-radius:0;background:var(--card,#fff);color:var(--ink);cursor:pointer;overflow:hidden}
+.gv .gvchips b{display:block;font:700 14px/18px var(--f-ui)}.gv .gvchips span{display:block;font:700 11.5px/16px var(--f-ui);color:var(--ink);white-space:nowrap}
+.gv .gvchips .g{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--card,#fff))}.gv .gvchips .y{border-color:var(--gv-mid);background:color-mix(in srgb,var(--gv-mid) 26%,var(--card,#fff))}
+.gv .gvchips .r{border-color:var(--crit);background:color-mix(in srgb,var(--crit) 18%,var(--card,#fff))}.gv .gvchips .out{background:var(--card,#fff)}
+.gv{--gv-mid:#d9a400}.gv .gvfav{margin:4px 0 0;text-align:center;font:400 14px/40px var(--f-ui);color:var(--ink-3)}.gv .gvfav b{display:inline;font:700 32px/40px var(--f-num);color:var(--ink)}
+.gv .gvline input{display:block;width:100%;height:20px;margin:4px 0 0;accent-color:var(--ink)}.gv .gvends{display:flex;justify-content:space-between;margin:0}.gv .gvends span{margin:0}
 .gv .gvdeal{display:grid;grid-template-columns:34px minmax(0,188px) repeat(3,minmax(0,1fr));gap:8px;align-items:center;height:49px;border-top:1px solid var(--rule)}
 .gv .gvdeal b{display:block;font:600 15px/19px var(--f-title);white-space:nowrap;overflow:hidden}.gv .gvdeal div>span{display:block;font:400 11.5px/15px var(--f-ui);color:var(--ink-3)}
-.gv .gvdeal button{height:34px;padding:0 4px;border:1px solid var(--edge-2);border-radius:var(--sq,4px);background:var(--card,#fff);color:var(--ink);font:500 13px/16px var(--f-ui);cursor:pointer;overflow:hidden}
+.gv .gvdeal button{height:42px;padding:0 4px;border:1px solid var(--edge-2);border-radius:var(--sq,4px);background:var(--card,#fff);color:var(--ink);font:600 13px/17px var(--f-ui);cursor:pointer;overflow:hidden}.gv .gvdeal small{display:block;font:400 12px/16px var(--f-ui);white-space:nowrap}
 .gv .gvdeal button.lock{border-style:dashed;background:none;color:var(--ink-3)}.gv .gvdeal button.done{border-color:var(--good);color:var(--good);font-weight:700}
 @media (max-width:1420px){.gv .gvchips{gap:4px}.gv .gvdeal button{font-size:12.5px}}
-@media (max-height:760px){.gv h5{margin-bottom:3px}.gv .gvline{margin-bottom:6px}.gv .gvline>div{height:126px;padding-top:3px}.gv .gvline button{height:28px}.gv .gvchips{margin-bottom:6px}.gv .gvchips button{height:36px}.gv .gvchips b{line-height:18px}.gv .gvdeal{height:42px}.gv .gvdeal button{height:30px}}
+@media (max-height:760px){.gv h5{margin-bottom:3px}.gv .gvline{margin-bottom:6px}.gv .gvline>div{height:126px;padding-top:3px}.gv .gvline button{height:28px}.gv .gvchips{margin-bottom:6px}.gv .gvchips button{height:36px}.gv .gvchips b{line-height:15px}.gv .gvchips span{line-height:14px}.gv .gvfav,.gv .gvfav b{line-height:32px}.gv .gvdeal{height:42px}.gv .gvdeal button{height:38px}}
 </style>
 <style id="look5">
 
@@ -1406,7 +1407,7 @@ nav.l3tabs .l3tab,html .l4tabs button[aria-pressed]{font-weight:600}
     <p class="kicker" id="menuChapter">Season One · Winter · January 16 to March 13, 2020</p>
     <h2 id="menuTitle">The Long 2020</h2>
     <p class="who">You are <b>the Democratic Party</b></p>
-    <p class="note">Version 2026-12-23 · 5c2cb03</p>
+    <p class="note">Version 2026-12-23 · eea4fb8</p>
     <p class="note" id="menuDate"></p>
     <div class="menulist">
       <button class="btn play" data-menu="resume" id="menuResume">Resume</button>
@@ -3400,6 +3401,55 @@ const CH2_PLACES=[
   {label:"Ask Whitmer to strike a deal with the legislature",cost:{cap:1},fx:{bip:2,mobR:-1,tension:{lan:-5},loyal:{whitmer:-4},facU:{mod:2.5,prog:-2}},flags:{whitmerTalks:true},
    text:"Whitmer offers the Republican leaders a say in reopening in return for a shorter extension. The talks slow the fight; the protest goes ahead, smaller.",
    react:["Republican leaders|They accept talks and keep their suit.","Progressive groups|They say the governor should not bargain with men holding rifles."]}
+ ]},
+ 
+{id:"ny_king",loc:"nyc",from:"2020-04-14T09:00",to:"2020-04-18T18:00",cat:"The governors",
+ title:"The Last King of New York",holder:"Governor Andrew Cuomo",
+ body:"The President says that when to open the country is his decision, and that his authority is total. Andrew Cuomo answers that the country has a President and not a king. Seven governors in the Northeast mean to decide for themselves, and they would like to know who is with them.",
+ record:"On April 13, 2020 the President claimed total authority over reopening; Cuomo answered the next day that the country does not have a king. On April 16 the President told the governors they would call their own shots.",
+ options:[
+  {label:"The governors decide, and we will say so",cost:{cap:1},fx:{enth:1,strain:1,mobR:1,loyal:{cuomo:4},facU:{main:1,mod:-1}},
+   text:"Every Democratic leader reads the Tenth Amendment aloud, some of them for the first time. Two days later the President tells the governors that they may call their own shots.",
+   react:["Andrew Cuomo's office|He was going to do it anyway, aides say, and it is nice to have company.","The White House|The President had always meant the governors to decide, it says."]},
+  {label:"Let them argue, and talk about tests",cost:{cap:1},fx:{standing:.5,loyal:{cuomo:-3},facU:{mod:1}},
+   text:"We ask how many tests there are. Nobody at the White House knows, and the argument goes on without us.",
+   react:["Frontline Democrats|Their voters ask about tests too.","Andrew Cuomo's office|He noticed who called and who did not."]}
+ ]},
+{id:"pa_counties",loc:"PA",from:"2020-05-11T12:00",to:"2020-05-15T18:00",cat:"The governors",
+ title:"Articles of Secession",holder:"Governor Tom Wolf",
+ body:"Several Pennsylvania counties have declared themselves open. Tom Wolf calls them cowardly and says that they will get no virus money. The President has taken the counties' side, and he is coming to Allentown on Thursday.",
+ record:"On May 11, 2020 Wolf threatened to withhold relief money from counties that reopened without the state's leave, and the President wrote that Pennsylvanians wanted their freedom. He visited a mask distributor near Allentown on May 14.",
+ options:[
+  {label:"Stand with Wolf in Harrisburg",cost:{cap:1},fx:{enth:1,mobR:2,tension:{PA:4},facU:{prog:1,main:1,mod:-1.5}},
+   text:"The party's leaders stand behind Wolf, six feet apart. The counties say that they had not seceded from anything, only from the governor.",
+   react:["Tom Wolf's office|The governor is grateful, and he is keeping the money.","County commissioners|They have opened the barbershops and are waiting to be arrested."]},
+  {label:"Ask Wolf to give the counties a date",cost:{cap:1},fx:{mobR:-1,tension:{PA:-3},cf:{PA:.02},facU:{mod:1.5,prog:-1}},
+   text:"Wolf moves a dozen counties up the list. The commissioners say that they had been right all along, and they say it in restaurants.",
+   react:["County commissioners|They thank the governor for catching up.","Nurses' unions|They ask what the counties know that they do not."]}
+ ]},
+{id:"ca_ballots",loc:"sac",from:"2020-05-08T18:00",to:"2020-05-13T09:00",cat:"The governors",
+ title:"Twenty Million Envelopes",holder:"Governor Gavin Newsom",
+ body:"Gavin Newsom has ordered a ballot mailed to every registered voter in California for November. It is the first state to do so because of the virus. The Republicans are talking to their lawyers, and the President is talking about fraud.",
+ record:"Newsom signed the order on May 8, 2020. Republican committees sued on May 24; the legislature then wrote the mailing into law.",
+ options:[
+  {label:"Every state should do it, and we will say so",cost:{cap:1},fx:{enth:1.5,mobR:1,bip:-1,loyal:{newsom:4},facU:{prog:1.5,main:1}},
+   text:"The party's leaders stand with Newsom and hold up an envelope. By evening the President is writing about fraud, which gives it a good deal of publicity.",
+   react:["Gavin Newsom's office|Aides ask for a copy of the photograph.","Republican lawyers|They will see the envelope in court."]},
+  {label:"California will vote for us either way",cost:{cap:1},fx:{loyal:{newsom:-3},facU:{mod:.5}},
+   text:"We say that it is a matter for California. California agrees, and it makes a note of it.",
+   react:["Gavin Newsom's office|He had thought that it was a matter for Democrats.","Frontline Democrats|One thing fewer to be asked about."]}
+ ]},
+{id:"ca_churches",loc:"sac",from:"2020-05-20T09:00",to:"2020-05-25T09:00",cat:"The governors",
+ title:"Render unto Caesar",holder:"Governor Gavin Newsom",
+ body:"The Justice Department has written to Gavin Newsom. California will let people shop before it lets them pray together, the letter says, and the Constitution may have something to say about that. He has not been sued yet.",
+ record:"The Justice Department's civil rights division wrote to Newsom on May 19, 2020. On May 25 California let churches reopen at a quarter of their capacity.",
+ options:[
+  {label:"The virus does not check who is praying",cost:{cap:1},fx:{enth:.5,mobR:2,strain:1,loyal:{newsom:5},facU:{prog:1,main:.5,mod:-1.5}},
+   text:"We stand with Newsom against the Justice Department. A good many pastors stand with him too, on video, but the ones on television are outdoors and singing.",
+   react:["Gavin Newsom's office|The governor thanks the party and asks that it keep its voice down on Sunday.","Evangelical leaders|They will open on Pentecost, whatever Sacramento says."]},
+  {label:"Find the churches a date",cost:{cap:1},fx:{mobR:-1.5,bip:1,loyal:{newsom:-3},facU:{mod:1.5,prog:-.5}},
+   text:"Newsom lets the churches open at a quarter full. The bishops say that in some parishes this will be an improvement.",
+   react:["Pastors|They count the pews and divide by four.","Public health officials|They ask about the choir."]}
  ]},
 {id:"mi_benson",loc:"lan",from:"2020-05-19T09:00",to:"2020-05-23T09:00",cat:"The governors",
  cond:S=>{ const b=S.bills&&S.bills.cares; if(!b||b.stage!=="law") return false; const k=b.pkg instanceof Set?[...b.pkg]:Array.isArray(b.pkg)?b.pkg:[]; return k.some(x=>/^elec_/.test(x)); },
@@ -9923,6 +9973,9 @@ function rates(){
     const P=planOf(iso(t).slice(0,7),t); for(const [k,lab] of PLAN_KINDS) add("money",`The plan: ${lab}`,-P[k]/n);
     if(t>=MK_END){ const mo=iso(t).slice(0,7), dl=(m5Other(mo,false)-m5Other(mo,true))*m5LegalShare(mo)/n; if(Math.abs(dl)>1e-6) add("strain",dl<0?"Fewer lawyers for the count":"More lawyers for the count",-M5_LAW_STRAIN*dl); } }    
    
+  { const G=WM.gvRates(); for(const f of ["prog","main","mod"]) addSt(f,G.fac[f]>0?"Their governors like our line":"Their governors dislike our line",G.fac[f]);
+    if(G.hot){ add("enth","We opened states with full hospitals",-.01*G.hot); addSt("prog","We opened states with full hospitals",-.004*G.hot); } }
+   
   add("capital","Routine favors owed to the leadership",.08);
   if(m.capital>CAP_SOFT) add("capital","Unspent credit fades",-CAP_FADE*(m.capital-CAP_SOFT));    
   add("capital","Credit from public standing",(50+gbGap()/GB_IDX)/700);
@@ -12267,9 +12320,11 @@ const SEASON_ASKS={
  aoc:{1:{ask:"Stay away from the State of the Union, as she will",kind:"decision",dec:"sotu",opt:2,fx:{fac:{prog:1.5},enth:1}},
       2:{ask:"A seat for the progressives in the relief negotiations",kind:"seat",side:"prog",bars:"C",flag:"progSeat",flags:{progSeat:true},fx:{fac:{prog:3,mod:-2},enth:2,rad:.4}}},
  cuomo:{1:{ask:"$1 billion for state and local health departments in the coronavirus bill",kind:"plank",keep:{hr6074:["states"]},fx:{pline:.3}},
-        2:{ask:"The governors' $500 billion: federal aid to the states in the next law, as he and Hogan asked",kind:"plank",keep:{cares:["states_p"],ppp:["states_p"],heroes:["states_m","states_p"]},fx:{pline:.4,fac:{main:1}}}},
+        2:[{ask:"The governors' $500 billion: federal aid to the states in the next law, as he and Hogan asked",kind:"plank",keep:{cares:["states_p"],ppp:["states_p"],heroes:["states_m","states_p"]},fx:{pline:.4,fac:{main:1}}},
+           {ask:"Put him forward as the face of our response, from Albany",kind:"deliver",cost:{cap:1},place:["ny_briefings",0],until:"2020-04-20T09:00",fx:{pline:.2}}]},
  newsom:{1:{ask:"The CDC's rapid-response fund in the coronavirus bill",kind:"plank",keep:{hr6074:["cdc"]},fx:{pline:.3}},
-         2:{ask:"Federal aid to the states, with no strings",kind:"plank",keep:{cares:["states_p"],ppp:["states_p"],heroes:["states_m","states_p"]},fx:{pline:.4,bip:-1}}},
+         2:[{ask:"Federal aid to the states, with no strings",kind:"plank",keep:{cares:["states_p"],ppp:["states_p"],heroes:["states_m","states_p"]},fx:{pline:.4,bip:-1}},
+            {ask:"Back his order to mail every California voter a ballot",kind:"deliver",cost:{cap:1},place:["ca_ballots",0],until:"2020-05-13T09:00",fx:{enth:.5}}]},
  whitmer:{1:{ask:"The party's answer to the State of the Union, for her to give",kind:"deliver",cost:{cap:1},until:"2020-02-04T20:00",fx:{enth:.5}},
           2:{ask:"The party's voice behind her in the fight with the President over ventilators and orders",kind:"deliver",cost:{cap:1},fx:{pline:.4,rad:.3,standing:.5}}},
  harris:{1:{ask:"Force votes on witnesses and documents at the trial",kind:"decision",dec:"trial_rules",opt:0,fx:{enth:.5}},
@@ -12360,7 +12415,7 @@ const fmtLong=t=>new Date(t).toLocaleDateString("en-US",{month:"long",day:"numer
 const fmtBillions=x=>x>=995?`$${(x/1000).toFixed(1).replace(/\.0$/,"")} trillion`:`$${Math.round(x)} billion`;
 const goalMet=(M,v,t)=>v>=t||M.fmt(v)===M.fmt(t);
  
-function askLive(A){ if(A.until&&S.t>T(A.until)) return false; if(A.kind==="decision"){ const st=S.dec[A.dec], d=DEC[A.dec]; if(!st&&d&&d.cond&&!d.cond(S)) return false; { const o=d&&d.options[A.opt]; if(!st&&o&&o.req&&o.req(S)) return false; } return !(st&&st.status==="done"); }
+function askLive(A){ if(A.until&&S.t>T(A.until)||A.place&&(S.places[A.place[0]]||(S.passed||{})[A.place[0]])) return false; if(A.kind==="decision"){ const st=S.dec[A.dec], d=DEC[A.dec]; if(!st&&d&&d.cond&&!d.cond(S)) return false; { const o=d&&d.options[A.opt]; if(!st&&o&&o.req&&o.req(S)) return false; } return !(st&&st.status==="done"); }
   if(A.kind==="plank") return Object.keys(A.keep).some(b=>{ const B0=S.bills&&S.bills[b]; if(B0&&["law","dead"].includes(B0.stage)) return false;
     if(b==="summer"&&!B0&&DEC.bill_summer&&!DEC.bill_summer.cond(S)) return false;    
     if(b==="heroes"&&["message","none"].includes(S.flags.heroesMode)) return false; return true; });
@@ -12484,7 +12539,7 @@ function askKeys(k,A){ if(!A) return []; switch(A.kind){
   case "goal": return ["goal:"+A.metric];
   case "promote": return ["promote:"+A.who];
   case "seat": return ["seat:"+A.side];
-  case "deliver": return ["deliver:"+k];
+  case "deliver": return ["deliver:"+k,...(A.place?["place:"+A.place.join(":")]:[])];
   default: return [A.kind]; } }
 const poolKeys=t=>t.kind==="promote"||t.kind==="deliver"?[]:askKeys(null,{...t,who:null});
 function poolLive(t){ if(t.kind==="goal"&&t.metric==="gb"&&S.ch>=5) return false;    
@@ -12593,9 +12648,10 @@ function promiseVerdicts(snap){ const out=[];
       if(moved.length) out.push({k,keep:false,why:`The leadership wrote in ${moved.map(id=>plankOf(snap.bill,id).label.toLowerCase()).join("; ")}, over the ${FAC_PROSE[A.side]} at the table.`}); }
     else if(A.kind==="deal"){ out.push({k,keep:!snap.forced,why:snap.forced?"The law came over the leadership, not through a deal.":`The deal carries ${ROST[k].n.split(" ").pop()}'s name.`}); } }
   return out; }
-function keepPromise(k,why){ const p=ROST[k], st=S.promises[k]; if(!st||st.status!=="open") return;
+ 
+function keepPromise(k,why,deed){ const p=ROST[k], st=S.promises[k]; if(!st||st.status!=="open") return;
   const pay=askPay(k), txt=askOf(k).ask, said=promisedText(k), g=groundFor(k);
-  (S.promiseLog=S.promiseLog||[]).push({k,txt,status:"kept",on:S.t,season:st.season,why});    
+  (S.promiseLog=S.promiseLog||[]).push({k,txt,status:"kept",on:S.t,season:st.season,why,...(deed?{deed}:{})});    
   st.status="kept"; st.on=S.t;
   const effects=applyFx(pay,false,`${p.n}'s ask: kept`); roadKeep(k);
   S.fallGround=S.fallGround||{}; for(const [a,v] of Object.entries(g)) S.fallGround[a]=(S.fallGround[a]||0)+v;
@@ -12611,14 +12667,18 @@ function breakPromise(k,why){ const p=ROST[k], st=S.promises[k]; if(!st||st.stat
   if(document.getElementById("autoPause").checked) S.playing=false; }
  
 function deliverPromise(k){ const st=(S.promises||{})[k]; if(!st||st.status!=="open"||!st.ask||st.ask.kind!=="deliver") return; const c=st.ask.cost||{};
+  if(st.ask.place){ const [id,i]=st.ask.place; if(placeOpen(PLACE[id])){ placeAct(id,i); renderAll(); } return; }    
   if(S.meters.capital<(c.cap||0)||S.meters.money<(c.money||0)) return;
   applyFx({capital:-(c.cap||0),money:-(c.money||0)},false,`${ROST[k].n}'s ask: delivered`); keepPromise(k,"The leadership delivered."); renderAll(); }
-const deliverBtn=k=>{ const st=(S.promises||{})[k]; if(!st||st.status!=="open"||!st.ask||st.ask.kind!=="deliver") return ""; const c=st.ask.cost||{}, can=S.meters.capital>=(c.cap||0)&&S.meters.money>=(c.money||0);
+const deliverBtn=k=>{ const st=(S.promises||{})[k]; if(!st||st.status!=="open"||!st.ask||st.ask.kind!=="deliver") return ""; const c=st.ask.cost||{}, can=S.meters.capital>=(c.cap||0)&&S.meters.money>=(c.money||0)&&(!st.ask.place||placeOpen(PLACE[st.ask.place[0]]));
   return `<button class="btn small${can?" ready":""}" data-deliver="${k}" ${can?"":'aria-disabled="true"'}>Deliver · ${askCostText(c)}</button>`; };
  
 function promiseOnDecision(id,idx,outcome){ for(const k of openPromises()){ const A=S.promises[k].ask; if(!A||A.kind!=="decision"||A.dec!==id) continue;
   const lab=((DEC[id].options[idx]||{}).label||"another course").replace(/ · [\d.]+ capital.*$| · \$[\d.]+M.*$/,"");     if(idx===A.opt&&outcome=="failure") breakPromise(k,`The party tried (${m5lc(lab)}), and failed.`); else if(idx===A.opt) keepPromise(k,`The party chose: ${m5lc(lab)}.`); else breakPromise(k,`The party chose instead: ${m5lc(lab)}.`); } }
-function judgePromises(snap){ judgeFactionPromises(snap); for(const v of promiseVerdicts(snap)){ if(v.keep) keepPromise(v.k,v.why); else breakPromise(v.k,v.why); } }
+ 
+function promiseOnPlace(id,idx){ for(const k of openPromises()){ const A=S.promises[k].ask; if(!A||!A.place||A.place[0]!==id) continue; const lab=m5lc(PLACE[id].options[idx].label);
+  if(idx===A.place[1]) keepPromise(k,`The party chose: ${lab}.`,"place:"+id); else breakPromise(k,`The party chose instead: ${lab}.`); } }
+function judgePromises(snap){ judgeFactionPromises(snap); for(const v of promiseVerdicts(snap)){ if(v.keep) keepPromise(v.k,v.why,"law:"+snap.bill); else breakPromise(v.k,v.why); } }
 function promiseEvent(kind){ if(kind==="message"&&promiseOpen("hoyer")&&S.promises.hoyer.ask&&S.promises.hoyer.ask.kind==="nomsg") breakPromise("hoyer","The House voted on a messaging bill without his say."); }
  
 function judgeSeason(){ settleFactionSeason(); for(const k of openPromises()){ const st=S.promises[k], A=st.ask||{}; if(!ROST[k]) continue;
@@ -12803,8 +12863,8 @@ function arcDay(dt){ if(!(S.mods||[]).length) return; const d=dt/DAY;
   const pa=modSum("patience"); if(pa&&S.cf&&S.cf.pat) for(const a of Object.keys(S.cf.pat)) S.cf.pat[a]=Math.min(60,S.cf.pat[a]+pa*d);
   S.mods=S.mods.filter(m=>S.t<m.until+30*DAY); }
  
-function checkUntil(){ for(const k of openPromises()){ const A=S.promises[k].ask; if(A&&A.until&&A.kind==="deliver"&&S.t>T(A.until)) breakPromise(k,"The day passed before the leadership delivered."); } }
-const dueOf=A=>A&&A.until?Math.min(T(A.until),seasonEnd()):seasonEnd();
+function checkUntil(){ for(const k of openPromises()){ const A=S.promises[k].ask; if(A&&A.until&&A.kind==="deliver"&&(A.place?(S.passed||{})[A.place[0]]||S.t>=placeTo(PLACE[A.place[0]]):S.t>T(A.until))) breakPromise(k,"The day passed before the leadership delivered."); } }
+const dueOf=A=>A&&A.until?Math.min(A.place?placeTo(PLACE[A.place[0]]):T(A.until),seasonEnd()):seasonEnd();
  
 const RULES_DECS=["debate_rules","iowa_count","second_ballot","consolidate","convention_date"];
  
@@ -13847,6 +13907,9 @@ function promBio(k){ const A=askOf(k), st=(S.promises||{})[k], made=st&&st.seaso
 function boostTip(name){ const run=(S.mods||[]).filter(m=>m.src===name&&S.t<m.until), bk=(S.roadBank||[]).find(b=>(b.name||"")===name);
   const k=run.length?run[0].k:bk?bk.k:null, rows=run.length?run.map(m=>modRow([m.key,m.v],0)):bk?rewardRows({fx:bk.fx,mods:bk.mods},0):[];
   return ttHead(name,null,run.length?`Running to ${fmtDay(run[0].until-H)}`:"Arrives next season",k&&ROST[k]?ROST[k].n:"Boost")+(rows.length?explanationRows(rows):""); }
+ 
+document.getElementById("screen").addEventListener("input",e=>{ const f=e.target.closest("[data-gfav]"); if(f) f.parentNode.querySelector(".gvfav b").textContent=+f.value?`−${(+f.value).toFixed(1)}`:"0"; });
+document.getElementById("screen").addEventListener("change",e=>{ const f=e.target.closest("[data-gfav]"); if(f) WM.favSet(+f.value); });
 document.getElementById("screen").addEventListener("click",e=>{
    
   { const c=e.target.closest("[data-psel]"); if(c){ const k=c.dataset.psel; if(personOpen(k)&&c.classList.contains("pcard")) closePerson(); else openPerson(k); return } }
@@ -13919,7 +13982,7 @@ function placeAct(id,idx){
   if(o.later) S.later.push({at:T(o.later.at),p:o.later.p(S),flag:o.later.flag,ok:o.later.ok,fail:o.later.fail,loc:pl.loc,place:placeName(pl),src:pl.id});
   S.places[id]={status:"done",choice:idx,text,react,outcome,at:S.t,effects};
   S.wire.push({kind:"news",id:"pl"+id,effects,at:S.t,head:pdxHead(pl.title,o.label),place:placeName(pl),loc:pl.loc,tier:2,cat:pl.wcat||"primary",body:text,record:"An action taken in this timeline. "+pl.record});
-  S.read.add("pl"+id); checkBreak();
+  S.read.add("pl"+id); promiseOnPlace(id,idx); checkBreak();
 }
 function processLater(){
   for(const x of S.later){ if(x.done||S.t<x.at) continue; x.done=true; const ok=Math.random()<x.p;
@@ -17364,7 +17427,7 @@ function plJump(a,dt){ const cf=S.cf; cf.pm=cf.pm||{}; const pe=plEff(), tgt=(pe
 function day(dt){ ensure(); const t=S.t, cf=S.cf; if(t<D("03-01")) return;
   const k=GROWTH(t); let thr=0; for(const [f,v,a,b] of THREADS) if(S.flags[f]&&t>=D(a)&&t<D(b)) thr+=v;
   if(S.law&&S.law.testFund&&S.law.testFund.level>=2&&t>=D("05-25")) thr-=.002;
-  h1Early(t); lineRun(); const RR=recBuild(), ix=kix(t); if(!cf.xi) cf.xi={};
+  h1Early(t); govDay(dt); const RR=recBuild(), ix=kix(t); if(!cf.xi) cf.xi={};
   for(const a in POP){ const dl=cfL(a,t)-recL(a,t), o=cf.o[a], R=RR[a]; let x=cf.d[a]||0, xi=cf.xi[a]||0, imm=0, cau=0, m0=0, m1=0;
     if(xi&&R&&ix>=0&&VT.on.imm){ const sr=sRec(R,ix); imm=(VT.im??1)*Math.log(Math.max(VT.sfl,sr-xi/R.N)/Math.max(VT.sfl,sr))/VT.tg;     }
     if(VT.on.caut&&x>0&&R&&ix>=0){ const Dr=R.inf[ix]*IFR(t)/R.N*1e5; cau=-(aw(Dr*Math.exp(x))-aw(Dr))/VT.tg; const pe=plEff(); if(pe<1) cau*=1-H2V.cau*(1-pe)/4; }
@@ -17852,13 +17915,14 @@ function historyNews(e){if(S.flags.wiMoved&&["WI","mil"].includes(e.loc)&&e.cat=
 function maskAsk(a,t){ t=t||S.t; return S.ch>=2&&!S.ended&&t>=MASK_FROM&&!(S.cf&&S.cf.mk&&S.cf.mk[a])&&!maskOn(cfMask(a),t); }
  
  
+ 
 function act(a,kind,quiet){ if(!GOVS[a]||!["close","hold","reopen","mask","evict","tighten","tihold","tilift"].includes(kind)||S.ch<2||S.ended)return; ensure(); const t=S.t, ph=phase(a,t), cost=govCost(a); if(!quiet&&S.meters.capital<cost) return;
   if(kind==="mask"&&!maskAsk(a,t)) return; if(kind==="evict"&&!evictAsk(a,t)) return;
   const tik=kind==="tighten"||kind==="tihold"||kind==="tilift"; if(tik&&!tiAsk(a,t,kind)) return;    
   if(!tik&&kind!=="mask"&&kind!=="evict"&&((kind==="close"&&ph!=="before")||(kind!=="close"&&ph!=="on"&&ph!=="exc")))return;
   const o=S.cf.o[a]=S.cf.o[a]||{}, r=ORD[a]||ADV[a], nm=GOVS[a], st=stName(a), p=patience(a);
   const reOn=!!(o.re&&t>=o.re[0]&&t<o.re[1]), exc=ph==="exc", xe=excEnd(a,o);
-  const w=willingness(a,kind),agrees=Math.random()<w.chance;
+  const agrees=quiet&&quiet.sure!=null?quiet.sure:Math.random()<willingness(a,kind).chance;
   const requestEffects=quiet?null:applyFx({capital:-cost},false,`${nm}: the party's push`);
   const rk=!quiet||quiet.loyal?GOV_ROSTER[a]:null, say=item=>{ if(!quiet){ S.wire.push(item); renderAll(); } };
   S.cf.pat[a]=Math.max(0,p-b3Pat(a,kind,t));    
@@ -17909,97 +17973,180 @@ function act(a,kind,quiet){ if(!GOVS[a]||!["close","hold","reopen","mask","evict
   say({kind:"news",id:"gov"+a+t,at:t,head,effects,place:st,loc:a,tier:2,cat:"governors",body,record:"An action taken in this timeline."});
   return {ok:true}; }
 
+
+
+const GV={line:4,mask:3,ev:3,point:.2,loy:.02/7,trust:.05,green:2,facts:{rise:.05,full:.4,room:.2,late:.3,jobs:6},lapse:5};
+const GOV_WING={NJ:"prog",WA:"prog",OR:"prog",MT:"mod",LA:"mod",KS:"mod",KY:"mod",DE:"mod",RI:"mod"};    
+const LINE_AGAIN=14*DAY, LINE_ASKS={lock:["close","hold","reopen","tighten","tihold","tilift"],mask:["mask"],ev:["evict"]};
+function lineNow(){ return (S.cf&&S.cf.line)||{no:{},seen:{}}; }
  
+const gvMonday=t=>{ const d=Math.floor(t/DAY); return (d-(d+3)%7)*DAY; };
  
+function gvAsked(a,t){ const k=lineNow().lock, ph=phase(a,t); return k==="hold"?ph!=="after"||t>=H1V.tiFrom:k==="reopen"?ph==="on"||ph==="exc"||tiOn(a,t):false; }
+function gvFacts(a,t){ const F=GV.facts, m=gvMonday(t), c=(b3Curve(a,m)+b3Curve(a,m-7*DAY))/2, h=hospLoad(a,m), g=b3Trait(a), u=stRate(a,m);
+  return [c>F.rise?["Cases rising",1]:c<-F.rise?["Cases falling",-1]:null, h>=F.full?["Hospitals filling",1]:h<F.room?["Hospitals have room",-1]:null,
+    g>F.late?["Slow to reopen",1]:g<-F.late?["Quick to reopen",-1]:null, u>F.jobs?["Many out of work",-1]:null].filter(Boolean); }
+const lawHas=(b,ids)=>{ const x=S.bills&&S.bills[b]; return !!x&&x.stage==="law"&&!!x.pkg&&ids.some(id=>[...x.pkg].includes(id)); };
  
-const B3T={buy:{n:"Shared purchasing",s:"Buy supplies together",cap:2,mod:.5,bip:1,rc:.8,cf:-.03},std:{n:"A common reopening standard",s:"One reopening standard",cap:3,mod:1,bip:2,rc:.6},
-  pl:{n:"A pledge to stand together",s:"Stand against Washington",cap:4,mod:1.5,bip:3,rc:.25,pat:10,strain:2,mobR:1}};
+const GV_STATES={ffcra:["fmap_p"],cares:["states_p"],ppp:["states_p"],heroes:["states_m","states_p"]}, GV_SUPPLY={cares:["hosp_p"],ppp:["hosp_p","tests_p"],heroes:["tests_m"]};
+const compactOf=a=>Object.keys(COMPACTS).find(id=>COMPACTS[id].m.includes(a));
+ 
+const GV_STAND={ne:[["ny_king",0],["pa_counties",0]],west:[["ca_ballots",0],["ca_churches",0]],mw:[["mi_gridlock",0],["mi_capitol",0],["mi_benson",0]]};
+const gvStood=id=>(GV_STAND[id]||[]).filter(([p,o])=>S.places[p]&&S.places[p].status==="done"&&S.places[p].choice===o).map(([p])=>"place:"+p);
+ 
+function gvRows(a,t){ t=t||S.t; const out=[], k=lineNow().lock, id=compactOf(a);
+  if(k&&gvAsked(a,t)) for(const [n,v] of gvFacts(a,t)) out.push([n,k==="reopen"?-v:v]);
+  if(Object.entries(GV_STATES).some(([b,ids])=>lawHas(b,ids))) out.push(["We passed money for the states",1]);
+  if(id&&gvStood(id).length) out.push([`We stood by ${id==="ne"?"the Northeast":id==="west"?"the West":"the Midwest"}`,1]);
+  if(B3R[a]){ if(S.flags.hoganPraised) out.push(["We praised Larry Hogan",1]); if(S.flags.hoganContrast) out.push(["We used Larry Hogan",-1]); }
+  return out; }
+const govScore=(a,t)=>gvRows(a,t).reduce((n,x)=>n+x[1],0);
+const gvPrice=n=>n<0?Math.round(-n*GV.point*10)/10:0;
+const gvPaid=(a,t)=>{ const p=(lineNow().paid||{})[a]; return !!p&&p.to>(t||S.t); };
+const gvWith=(a,t)=>govScore(a,t)>=0||gvPaid(a,t);
+const gvNeed=id=>Math.floor(COMPACTS[id].m.length/2)+1;
+const gvIn=id=>COMPACTS[id].m.filter(a=>gvWith(a));
+ 
+function favMax(){ return Math.round(Object.keys(GOVS).reduce((n,a)=>n+gvPrice(govScore(a)),0)*10)/10; }
+function favSet(v){ ensure(); if(S.ch<2||S.ended) return; const L=S.cf.line ||= {no:{},seen:{}}; L.fav=Math.max(0,Math.round(v*10)/10); favPay(); lineRun(); renderAll(); }
+function favPay(){ const L=S.cf&&S.cf.line; if(!L||!L.fav||S.ended) return; const t=S.t, P=L.paid ||= {}; let left=L.fav;
+  for(const a of Object.keys(P)) if(P[a].to<=t) delete P[a]; else left-=P[a].v;
+  const signed=a=>{ const id=compactOf(a); return id&&b3Done(id,"buy")?0:1; };
+  const L1=Object.keys(GOVS).filter(a=>!P[a]).map(a=>[a,gvPrice(govScore(a,t))]).filter(x=>x[1]>0).sort((x,y)=>signed(x[0])-signed(y[0])||x[1]-y[1]||(x[0]<y[0]?-1:1));
+  let sum=0; for(const [a,v] of L1){ if(v>left+1e-9||S.meters.capital<sum+v) continue; P[a]={v,to:t+LINE_AGAIN}; left-=v; sum+=v; }
+  if(sum) applyFx({capital:-Math.round(sum*10)/10},false,"Favors for our governors"); }
+ 
+function gvRates(){ const o={fac:{prog:0,main:0,mod:0},hot:0}; if(!S.cf||S.ch<2) return o;
+  for(const a in GOVS) o.fac[GOV_WING[a]||"main"]+=GV.loy*govScore(a);
+  if(lineNow().lock==="reopen") o.hot=Object.keys(GOVS).filter(a=>hospLoad(a,S.t)>=GV.facts.full).length;
+  return o; }
+
+
+
+const B3T={buy:{n:"Shared purchasing",s:"Buy supplies together",mod:.5,bip:1,cf:-.03},std:{n:"A common reopening standard",s:"One reopening standard",mod:1,bip:2},
+  pl:{n:"A pledge to stand together",s:"Stand against Washington",mod:1.5,bip:3,pat:10,strain:2,mobR:1}};
 const B3LEAD={ne:"cuomo",west:"newsom",mw:"whitmer"}, B3TRUST=35;    
+const b3Last=id=>ROST[B3LEAD[id]].n.split(" ").pop();
 const b3Done=(id,k)=>!!(S.b3&&S.b3.dp&&S.b3.dp[id]&&(S.b3.dp[id][k]||[]).length);
 function b3Trusted(id){ const k=B3LEAD[id]; return gone(k)||loyOf(k)>=B3TRUST; }
  
-function b3Lock(id,k){ const i=Object.keys(B3T).indexOf(k), prev=Object.keys(B3T)[i-1];
-  if(prev&&!b3Done(id,prev)) return `“${B3T[prev].s}” comes first.`;
-  return b3Trusted(id)?"":`${ROST[B3LEAD[id]].n} has to trust the party first.`; }
-function b3CanDeepen(id,k){ const C=COMPACTS[id], dp=S.b3&&S.b3.dp; return !!C&&S.ch===2&&!S.ended&&S.t>=T(C.from+"T00:00")&&S.t<T(CH2_END)&&!(dp&&dp[id]&&dp[id][k])&&!b3Lock(id,k); }
+const b3Asked=(id,kind)=>COMPACTS[id].m.filter(a=>(S.cf&&S.cf.log||[]).some(x=>x.a===a&&x.kind===kind)).length;
+function b3Deeds(id,k){ const need=gvNeed(id), used=(S.b3&&S.b3.used&&S.b3.used[id])||[];
+  const own=k==="buy"?Object.keys({...GV_STATES,...GV_SUPPLY}).filter(b=>lawHas(b,[...(GV_STATES[b]||[]),...(GV_SUPPLY[b]||[])])).map(b=>"law:"+b)
+    :k==="std"?["hold","mask"].filter(x=>b3Asked(id,x)>=need).map(x=>"line:"+x):gvStood(id);
+  const kept=(S.promiseLog||[]).filter(x=>x.k===B3LEAD[id]&&x.status==="kept"&&x.season<=2).map(x=>x.deed||`promise:${x.k}:${x.season}`);
+  return {own:own.filter(x=>!used.includes(x)),kept:kept.filter(x=>!used.includes(x))}; }
+ 
+function b3OrderTxt(id,need){ const used=(S.b3&&S.b3.used&&S.b3.used[id])||[], left=["hold","mask"].filter(x=>!used.includes("line:"+x)), n=Math.max(0,...left.map(x=>b3Asked(id,x)));
+  return !left.length?`Keep a promise to ${b3Last(id)}`:n?`${n} of ${need} orders at our word`:left.length<2?`Get their ${left[0]==="mask"?"mask":"stay-at-home"} orders at our word`:"Get their orders at our word"; }
+ 
+function b3State(id,k){ const C=COMPACTS[id], K=Object.keys(B3T), prev=K[K.indexOf(k)-1], need=gvNeed(id), m=C.m.length;
+  if(b3Done(id,k)) return {done:true,txt:`${S.b3.dp[id][k].length} of ${m} in`};
+  if(S.ch!==2||S.ended||S.t>=T(CH2_END)) return {txt:S.b3&&S.b3.lost&&(S.b3.lost[id]||[]).includes(k)?"Fell apart":"Never signed"};
+  if(S.t<T(C.from+"T00:00")) return {txt:`From ${fmtDay(T(C.from+"T12:00"))}`};
+  const D=b3Deeds(id,k), deed=D.own[0]||D.kept[0], n=gvIn(id).length;
+  if(!deed) return {txt:k==="buy"?"Pass them more money":k==="std"?b3OrderTxt(id,need):"Stand by one of them"};
+  if(prev&&!b3Done(id,prev)) return {txt:"The deal before it comes first",deed};
+  if(!b3Trusted(id)) return {txt:`Win ${b3Last(id)}’s trust`,deed};
+  if(n<need) return {txt:n?`Only ${n} of ${m} will sign`:"None of them will sign",deed};
+  return {open:true,deed,promise:!D.own.length,txt:D.own.length?`${n} of ${m} will sign`:`${n} of ${m} sign, for our promise kept`}; }
 function b3RepBip(id,k){ const C=COMPACTS[id]; return B3T[k].bip*(C.m.some(a=>!GOVS[a])&&S.flags.hoganPraised?.5:1); }
-function b3DeepTip(id,k){ const C=COMPACTS[id], v=B3T[k];
-  const what=k==="buy"?"The members buy tests, masks and gowns together, as one market, rather than bidding against each other.":k==="std"?"The members agree to reopen by one standard of cases and hospital beds, and to hold their orders together while cases rise.":"The members pledge to stand together against federal orders on reopening and against federal agents sent into their states.";
-  const lock=b3Done(id,k)?"":b3Lock(id,k);
-  return `<b>${v.s}</b><p>${what} Each governor decides whether to join.</p>${lock?`<p><strong>${lock}</strong></p>`:""}${fogHTML(writtenEffects({capital:-v.cap,facU:{mod:-v.mod},bip:-b3RepBip(id,k)}))}`; }
-function b3Deepen(id,k){ const C=COMPACTS[id], v=B3T[k], t=S.t; if(!b3CanDeepen(id,k)||S.meters.capital<v.cap) return;
-  S.b3=S.b3||{}; const dp=S.b3.dp=S.b3.dp||{}, d=dp[id]=dp[id]||{}; const before=effectSnapshot();
-  applyFx({capital:-v.cap,facU:{mod:-v.mod},bip:-b3RepBip(id,k)},false,C.n+": "+v.n);
-  const rc=v.rc+(S.flags.hoganPraised?B3.rep.hogan:0)+(S.flags.hoganContrast?B3.rep.contrast:0);
-  const join=C.m.filter(a=>Math.random()<(GOVS[a]?(patience(a)>=25?.95:.6):rc)), out=C.m.filter(a=>!join.includes(a)); d[k]=join;
-  if(join.length&&!S.flags.govTrack) S.flags.govTrack=iso(t);
-  if(join.length){ if(k==="buy") applyFx({cf:Object.fromEntries(join.map(a=>[a,v.cf]))},false,C.n+": "+v.n);
-    if(k==="pl"){ for(const a of join) S.cf.pat[a]=Math.min(60,patience(a)+v.pat); applyFx({strain:v.strain,mobR:v.mobR},false,C.n+": "+v.n); } }
+function b3DeepTip(id,k){ const C=COMPACTS[id], v=B3T[k], st=b3State(id,k), D=b3Deeds(id,k), last=b3Last(id), need=gvNeed(id), tick=(s,on)=>`<li><i class="bx${on?" yes":""}"></i><span>${s}</span></li>`;
+  const what=k==="buy"?"Tests, masks and gowns, bought as one market.":k==="std"?"One rule of cases and hospital beds for opening up.":"No federal order on reopening, and no federal agents, without the governors' word.";
+  const has=x=>D.own.includes(x), kept=tick(`A promise kept to ${last}`,D.kept.length);
+  const ways=k==="buy"?tick("More money for states, hospitals or tests in a relief law than the negotiators offered",D.own.length)
+    :k==="std"?tick(`${need} members keep their orders longer because we asked`,has("line:hold"))+tick(`${need} members order masks because we asked`,has("line:mask")):tick("We stand by one of its governors in public",D.own.length);
+  const out=C.m.filter(a=>!gvWith(a));
+  return ttHead(v.s,null,null,C.n)+`<p>${what}</p>`+(st.done?`<p>${S.b3.dp[id][k].map(stName).join(", ")}</p>`:`<div class="tipsection">One of these</div><ul class="pbx">${ways+kept}</ul><div class="tipsection">And</div><ul class="pbx">${tick(`${last} trusts us`,b3Trusted(id))}${tick(`${need} of its ${C.m.length} governors are with us`,C.m.length-out.length>=need)}</ul>${out.length?`<p>Against: ${out.map(stName).join(", ")}</p>`:""}`)
+    +(st.done?"":fogHTML(writtenEffects({facU:{mod:-v.mod},bip:-b3RepBip(id,k)}))); }
+function b3Deepen(id,k){ const C=COMPACTS[id], v=B3T[k], t=S.t, st=b3State(id,k); if(!st.open) return;
+  S.b3=S.b3||{}; const B=S.b3, dp=B.dp=B.dp||{}, d=dp[id]=dp[id]||{}; const before=effectSnapshot();
+  ((B.used=B.used||{})[id]=B.used[id]||[]).push(st.deed);
+  applyFx({facU:{mod:-v.mod},bip:-b3RepBip(id,k)},false,C.n+": "+v.n);
+  const join=gvIn(id), out=C.m.filter(a=>!join.includes(a)); d[k]=join;
+  if(!S.flags.govTrack) S.flags.govTrack=iso(t);
+  if(k==="buy") applyFx({cf:Object.fromEntries(join.map(a=>[a,v.cf]))},false,C.n+": "+v.n);
+  if(k==="pl"){ for(const a of join) S.cf.pat[a]=Math.min(60,patience(a)+v.pat); applyFx({strain:v.strain,mobR:v.mobR},false,C.n+": "+v.n); }
   const lc=v.n.replace(/^A /,"a ").replace(/^Shared/,"shared");
-  S.wire.push({kind:"news",id:"b3dp"+id+k+t,at:t,head:join.length?`${C.n} agrees to ${lc}`:`${C.n} turns down ${lc}`,place:C.n,loc:C.m[0],tier:2,cat:"governors",effects:measuredEffects(before),
-    body:join.length?`${join.map(stName).join(", ")} will do it together${out.length?`, and ${out.map(stName).join(", ")} will not`:""}.${k==="pl"?" The President says that his authority is total, and that they ought to know it.":""}`:"Everybody on the call thanks everybody else, and nobody signs. The party is paying for the call.",
+  S.wire.push({kind:"news",id:"b3dp"+id+k+t,at:t,head:`${C.n} agrees to ${lc}`,place:C.n,loc:C.m[0],tier:2,cat:"governors",effects:measuredEffects(before),
+    body:`${join.map(stName).join(", ")} will do it together${out.length?`, and ${out.map(stName).join(", ")} will not`:""}.${k==="pl"?" The President says that his authority is total, and that they ought to know it.":""}`,
     record:k==="buy"?"On May 3, 2020 the Northeast's seven states agreed to buy protective equipment and tests together.":k==="std"?"The Western States Pact's governors agreed on shared principles for reopening on April 13, 2020; the compacts set no binding standard.":"Counterfactual: no compact pledged to stand together against federal orders in 2020."});
   renderAll(); }
-
-
-
-const LINE_COST={lock:4,mask:3,ev:3}, LINE_AGAIN=14*DAY, LINE_ASKS={lock:["close","hold","reopen","tighten","tihold","tilift"],mask:["mask"],ev:["evict"]};
-function lineNow(){ return (S.cf&&S.cf.line)||{no:{},seen:{}}; }
  
+function b3Hold(){ const dp=S.b3&&S.b3.dp; if(!dp) return; for(const id in dp){ if(!["buy","std","pl"].some(k=>b3Done(id,k))) continue; const C=COMPACTS[id], need=gvNeed(id);
+    const lost=gvIn(id).length<need, broke=!lost&&b3Done(id,"std")&&lineNow().lock==="reopen"&&C.m.filter(a=>b3Curve(a,gvMonday(S.t))>GV.facts.rise).length>=need; if(!lost&&!broke) continue;
+    const L=((S.b3.lost||={})[id]||=[]); for(const k of lost?Object.keys(dp[id]):["std","pl"]) if(b3Done(id,k)&&!L.includes(k)) L.push(k);
+    if(lost) delete dp[id]; else { delete dp[id].std; delete dp[id].pl; }
+    if(S.ch===2&&!Object.keys(dp).some(x=>Object.values(dp[x]).some(l=>l.length))) delete S.flags.govTrack;
+    const lead=B3LEAD[id], head=lost?`${C.n} falls apart`:`${C.n} tears up its standard`;
+    S.wire.push({kind:"news",id:"b3x"+id+S.t,at:S.t,head,place:C.n,loc:C.m[0],tier:1,cat:"governors",effects:gone(lead)?undefined:applyFx({loyal:{[lead]:-GV.lapse}},false,head),
+      body:lost?`Most of its governors have stopped coming to the call. They signed with us, and then we asked for something they could not sell at home. ${ROST[lead].n} chairs what is left of it.`:`They had agreed to open by the numbers. The numbers are going up, and we have told them to open anyway. ${ROST[lead].n} asks what the standard was for.`,record:"An outcome of the party's line in this timeline."}); } }
  
-function lineAsks(a,t,fresh){ const L=S.cf.line, ph=phase(a,t), o=S.cf.o[a]||{}, out=[];
-  if(L.lock==="hold"){ if(ph==="before") out.push("close"); else if(ph==="on"&&(fresh||phase(a,t+2*DAY)!=="on")&&b3Curve(a,t)>-.1) out.push("hold");
+function b3Warm(dt){ for(const id in COMPACTS){ const k=B3LEAD[id]; if(S.ch!==2||S.t<T(COMPACTS[id].from+"T00:00")||gone(k)||loyOf(k)>=B3TRUST+15) continue;
+    if(COMPACTS[id].m.filter(a=>govScore(a)>=GV.green).length>=gvNeed(id)) S.loyal[k]=clamp((S.loyal[k]||0)+GV.trust*dt,-100,100); } }
+
+
+
+const LINE_COST={lock:GV.line,mask:GV.mask,ev:GV.ev};
+function lineAsks(a,t){ const L=S.cf.line, ph=phase(a,t), o=S.cf.o[a]||{}, out=[];
+  if(L.lock==="hold"){ if(ph==="before") out.push("close"); else if((ph==="on"||ph==="exc")&&!(L.held||{})[a]||ph==="on"&&phase(a,t+2*DAY)!=="on") out.push("hold");
     else if(tiAsk(a,t,"tighten")) out.push("tighten"); else if(tiAsk(a,t,"tihold")&&o.ti[1]-t<2*DAY) out.push("tihold"); }
   if(L.lock==="reopen"){ if(ph==="on"||ph==="exc") out.push("reopen"); if(tiAsk(a,t,"tilift")) out.push("tilift"); }
   if(L.mask&&maskAsk(a,t)) out.push("mask");
   if(L.ev&&evictAsk(a,t)) out.push("evict");
   return out; }
 const LINE_DID={close:"order everybody home",hold:"keep their orders two more weeks",reopen:"reopen early",tighten:"tighten limits",tihold:"keep their limits two more weeks",tilift:"lift their limits",mask:"order masks",evict:"halt evictions"};
-function lineRun(fresh){ const L=S.cf&&S.cf.line; if(!L||S.ch<2||S.ended||!(L.lock||L.mask||L.ev)) return;
-  const t=S.t, due=[]; for(const a in GOVS) for(const k of lineAsks(a,t,fresh)){ const r=L.no[a+":"+k]; if(!r||t-r.t>=LINE_AGAIN) due.push([a,k]); }
+const LAWLESS=(a,k,t)=>!!AUTH[a]&&AUTH[a].orders<=-.5&&t>=D(AUTH[a].from)&&["close","hold","tighten","tihold"].includes(k);    
+function lineRun(){ const L=S.cf&&S.cf.line; if(!L||S.ch<2||S.ended||!(L.lock||L.mask||L.ev)) return;
+  const t=S.t, due=[]; for(const a in GOVS) for(const k of lineAsks(a,t)){ const r=L.no[a+":"+k], sure=LINE_ASKS.lock.includes(k)?gvWith(a,t)&&!LAWLESS(a,k,t):null; if(!r||sure||t-r.t>=LINE_AGAIN) due.push([a,k,sure]); }
   if(!due.length) return;
   const before=effectSnapshot(), yes={}, no=new Set();
-  for(const [a,k] of due){ const r=act(a,k,{loyal:!L.seen[a+":"+k]}); if(!r) continue; L.seen[a+":"+k]=1;
-    if(r.ok){ delete L.no[a+":"+k]; (yes[k] ||= []).push(a); } else { L.no[a+":"+k]={t,body:r.body}; no.add(a); } }
+  for(const [a,k,sure] of due){ const r=act(a,k,{loyal:!L.seen[a+":"+k],sure}); if(!r) continue; L.seen[a+":"+k]=1;
+    if(r.ok){ if(k==="hold") (L.held ||= {})[a]=1; delete L.no[a+":"+k]; (yes[k] ||= []).push(a); } else { L.no[a+":"+k]={t,body:r.body}; no.add(a); } }
   const K=Object.keys(yes), n=new Set(Object.values(yes).flat()).size; if(!n&&!no.size) return;
   const who=l=>l.length>3?`${l.length} states`:l.map(stName).join(", ");
   const head=!n?(no.size===1?`${GOVS[[...no][0]]} tells the party no`:`${no.size} governors tell the party no`):`${n===1?"One governor agrees":`${n} governors agree`}${no.size?`, ${no.size===1?"one refuses":`${no.size} refuse`}`:""}`;
   S.wire.push({kind:"news",id:"line"+t,at:t,head,effects:measuredEffects(before),place:"State capitols",loc:n?yes[K[0]][0]:[...no][0],tier:2,cat:"governors",
     body:[...K.map(k=>`${who(yes[k])} will ${LINE_DID[k]}.`),no.size?`${who([...no])} will not do as asked.`:""].join(" ").trim(),record:"An action taken in this timeline."}); }
+ 
+function govDay(dt){ favPay(); lineRun(); if(S.ch<2||S.ended) return; b3Hold(); b3Warm(dt); }
+ 
+const lineCost=(k,v)=>v||k==="lock"?LINE_COST[k]:0;
 function lineSet(k,v){ ensure(); if(!(k in LINE_COST)||S.ch<2||S.ended) return; const L=S.cf.line ||= {no:{},seen:{}}; if((L[k]||0)===v) return;
-  if(v){ if(S.meters.capital<LINE_COST[k]) return; applyFx({capital:-LINE_COST[k]},false,"The party's line to its governors"); }
-  L[k]=v; for(const m of [L.no,L.seen]) for(const key of Object.keys(m)) if(LINE_ASKS[k].includes(key.split(":")[1])) delete m[key];
-  lineRun(k==="lock"&&!!v); renderAll(); }
+  const c=lineCost(k,v); if(S.meters.capital<c) return; if(c) applyFx({capital:-c},false,"The party's line to its governors");
+  L[k]=v; favPay(); lineRun(); renderAll(); }
  
 const pct=x=>`${x>=0?"+":"−"}${Math.abs(Math.round(x*100))}%`;
 function versus(){ const s=series(), l=s[s.length-1]; if(!l||!l.rc) return null; return {c:l.c/l.rc-1,d:l.rd?l.d/l.rd-1:0,lc:l.c,ld:l.d,rc:l.rc,rd:l.rd}; }
  
+const sgn=(x,d)=>Math.abs(x)<1e-9?"0":`${x>0?"+":"−"}${Math.abs(x).toFixed(d||0)}`;
+ 
 function govHTML(){ ensure(); const t=S.t, L=lineNow(), live=S.ch>=2&&!S.ended;
-  const pick=(k,v,label)=>{ const on=(L[k]||0)===v, can=live&&(on||!v||S.meters.capital>=LINE_COST[k]);
-    return `<button type="button" data-gline="${k}" data-lv="${v||""}" aria-pressed="${on}" ${can?"":'aria-disabled="true"'}><i></i><b>${label}</b><span>${on||!v?"":`${LINE_COST[k]} capital`}</span></button>`; };
+  const pick=(k,v,label)=>{ const on=(L[k]||0)===v, c=lineCost(k,v), can=live&&(on||S.meters.capital>=c);
+    return `<button type="button" data-gline="${k}" data-lv="${v||""}" aria-pressed="${on}" ${can?"":'aria-disabled="true"'}><i></i><b>${label}</b><span>${on||!c?"":sgn(-c,1)}</span></button>`; };
   const cards=[["Lockdowns",pick("lock","hold","Hold")+pick("lock",0,"Follow the numbers")+pick("lock","reopen","Reopen")],
     ["Masks",pick("mask",1,"Require them")+pick("mask",0,"Leave it to them")],["Evictions",pick("ev",1,"Halt them")+pick("ev",0,"Leave it to them")]];
-  let held=0, refused=0;
-  const chips=Object.keys(GOVS).sort().map(a=>{ const ph=phase(a,t), no=lineRefusals(a).length, shut=ph==="on"||tiOn(a,t);
-    const [cls,word]=no?["no","refuses"]:shut?(L.lock==="hold"?["yes","holding"]:["shut","closed"]):ph==="exc"?["shut","reopening"]:["open",ph==="before"?"no order":"open"];
-    if(no) refused++; else if(cls==="yes") held++;
-    return `<button type="button" class="${cls}" data-st="${a}" data-gc="${a}"><b>${a}</b><span>${word}</span></button>`; }).join("");
+  const max=live?favMax():0, fav=Math.min(L.fav||0,max), won=[], lost=[];
+  const favs=`<div role="group" aria-label="Favors" data-tip7="Every two weeks, for the governors who object."><h6>Favors</h6><p class="gvfav"><b>${sgn(-fav,1)}</b> of ${sgn(-max,1)}</p><input type="range" min="0" max="${max}" step="0.1" value="${fav}" data-gfav aria-label="Favors every two weeks" ${max?"":"disabled"}><p class="gvends"><span>0</span><span>every two weeks</span><span>${sgn(-max,1)}</span></p></div>`;
+  const chips=Object.keys(GOVS).sort().map(a=>{ const n=live?govScore(a):0, paid=gvPaid(a); if(n<0) (paid?won:lost).push(a);
+    return `<button type="button" class="${n>=GV.green?"g":n>=0?"y":"r"}${n<0&&!paid?" out":""}" data-st="${a}" data-gc="${a}"><b>${a}</b><span>${sgn(n)}${n<0?` · ${sgn(-gvPrice(n),1)}`:""}</span></button>`; }).join("");
   const deals=Object.entries(COMPACTS).map(([id,C])=>{ const P=ROST[B3LEAD[id]], formed=t>=T(C.from+"T00:00");
-    const cells=Object.entries(B3T).map(([k,v])=>{ const d=S.b3&&S.b3.dp&&S.b3.dp[id]&&S.b3.dp[id][k], open=b3CanDeepen(id,k);
-      const [cls,text]=d?(d.length?["done",`✓ ${v.s}`]:["lock",`${v.s}: turned down`]):open?["",`${v.s} · ${v.cap} capital`]:["lock",v.s];
-      return `<button type="button" class="${cls}" data-cmp="${id}" data-ck="${k}" ${open&&S.meters.capital>=v.cap?"":'aria-disabled="true"'}>${text}</button>`; }).join("");
+    const cells=Object.entries(B3T).map(([k,v])=>{ const st=b3State(id,k);
+      return `<button type="button" class="${st.done?"done":st.open?"":"lock"}" data-cmp="${id}" data-ck="${k}" ${st.open?"":'aria-disabled="true"'}>${st.done?"✓ ":""}${v.s}<small>${st.txt}</small></button>`; }).join("");
     return `<div class="gvdeal">${lookPhoto(B3LEAD[id],34)}<div><b>${C.n}</b><span>${!formed?`Forms ${fmtDay(T(C.from+"T12:00"))}`:`<span class="pname" data-who="${esc(P.n)}" tabindex="0">${P.n.split(" ").pop()}</span> leads · ${b3Trusted(id)?"trusts us":"wary of us"}`}</span></div>${cells}</div>`; }).join("");
-  const tally=[held?`${held} holding`:"",refused?`${refused} ${refused===1?"refuses":"refuse"}`:""].filter(Boolean).join(", ");
-  return `<h5>What we ask of our governors</h5><div class="gvline">${cards.map(([h,b])=>`<div role="group" aria-label="${h}"><h6>${h}</h6>${b}</div>`).join("")}</div>
+  const tally=[won.length?`${won.length} won over`:"",lost.length?`${lost.length} against`:""].filter(Boolean).join(", ");
+  return `<h5>Our line</h5><div class="gvline">${cards.map(([h,b])=>`<div role="group" aria-label="${h}"><h6>${h}</h6>${b}</div>`).join("")}${favs}</div>
    <h5>Our ${Object.keys(GOVS).length} governors <em>${tally}</em></h5><div class="gvchips">${chips}</div>
-   <h5>Deals between states <em>${S.ch===2?"Each opens the next, and the leader has to trust us":""}</em></h5>${deals}`; }
+   <h5>Deals between states</h5>${deals}`; }
  
 function lineRefusals(a){ const L=lineNow(), t=S.t, ph=phase(a,t);
   return Object.entries(L.no).filter(([key,x])=>{ const [st,k]=key.split(":"); return st===a&&t-x.t<LINE_AGAIN&&!(k==="reopen"&&ph==="after")&&!(k==="mask"&&maskOn(cfMask(a),t)); }).map(e=>e[1]); }
  
 function chipTip(a){ const no=lineRefusals(a), g=b3Curve(a), h=hospLoad(a), ph=phase(a,S.t), o=S.cf.o[a]||{}, r=ORD[a]||ADV[a];
   const end=o.re&&S.t<o.re[1]?o.re[1]:o.end!=null?o.end:r?D(r[1]):null;
-  return ttHead(GOVS[a])+`<p>${stName(a)} · ${govMood(patience(a))[0].toLowerCase()}</p>${no.map(x=>`<p><strong>${x.body}</strong></p>`).join("")}`
+  const n=govScore(a), f=GOV_WING[a]||"main", w=n*GV.loy*7, pd=(lineNow().paid||{})[a];
+  return ttHead(GOVS[a],sgn(n),null,`${stName(a)} · ${PFAC[f].n}`)+explanationRows([...gvRows(a).map(([s,v])=>[s,sgn(v),v]),...(n<0?[gvPaid(a)?["Won over until",fmtDay(pd.to),0]:["To win them over",`${sgn(-gvPrice(n),1)} capital`,-1]]:[]),...(n?[[`${PFAC[f].n}, a week`,sgn(w,2),w]]:[])])
+   +`${no.map(x=>`<p><strong>${x.body}</strong></p>`).join("")}`
    +explanationRows([["Their cases",g>.1?"Rising":g<-.1?"Falling":"Level",0],["Their hospitals",h>=.75?"Crowded":h>=.4?"Strained":"Room to spare",0],
      ["Their order",ph==="before"?"Not yet":ph==="on"?(end!=null?`Until ${fmtDay(end)}`:"In force"):ph==="exc"?"Opening in part":"Lifted",0],
      ["Masks",maskOn(cfMask(a),S.t)?"Required":"Not required",0],["Evictions",evHeld(a,S.t)?"Halted":"Allowed",0]]); }
@@ -18025,7 +18172,7 @@ const FIPS_OF=Object.fromEntries(Object.entries(ABBR).map(([f,a])=>[a,f]));
 function stDeaths(a,t){ t=t||S.t; const i=kix(t), f=FIPS_OF[a]; if(i<0||!f) return [0,0]; const r=(COVID.states[CUMKEYS[i]][f]||[0,0])[1];
   if(!S.cf) return [r,r]; const u=cfCum(t).st[f]; return [u?u[1]:r,r]; }
 const stats=()=>({acts:S.cf?S.cf.log.length:0,rallies:S.rally?S.rally.n:0});
-return {stDeaths,beginRender,endRender,b3DeepTip,chipTip,lineSet,b3Curve,b3Trait,b3Size,b3Pat,willingness,b3Deepen,govTrack:()=>S.flags.govTrack||null,historyNews,day,adjust,series,adjInd,econAt,share,cfL,recL,act,govHTML,recordLine,versus,bump,stats,blame,reliefState,GOVS,POP,phase,TUNE,avoidance,recP,MKT,VT,recBuild,ET,LAUS,GDPR,stU,stPerm,stRate,replRate,uiAmount,loansFactor,gdpDep,gdpPrint,jobsReport,econSummary,econTip,econStates,lastReport,infShare,stInf,hospLoad,crowded,statTip,
+return {stDeaths,beginRender,endRender,b3DeepTip,chipTip,lineSet,favSet,gvRates,govScore,b3State,b3Curve,b3Trait,b3Size,b3Pat,willingness,b3Deepen,govTrack:()=>S.flags.govTrack||null,historyNews,day,adjust,series,adjInd,econAt,share,cfL,recL,act,govHTML,recordLine,versus,bump,stats,blame,reliefState,GOVS,POP,phase,TUNE,avoidance,recP,MKT,VT,recBuild,ET,LAUS,GDPR,stU,stPerm,stRate,replRate,uiAmount,loansFactor,gdpDep,gdpPrint,jobsReport,econSummary,econTip,econStates,lastReport,infShare,stInf,hospLoad,crowded,statTip,
   maskShare,maskM,maskLevel,recMask,cfMask,maskAsk,caseRate,COMPACTS,MASK_COVER,ACT_KINDS:["close","hold","reopen","mask","evict"],
   ET3,W3D,patience,aidOf,aidBlame,budCut,budJobs,budPlan,budGap,evRate,evExtra,evNat,evictAsk,evLine,morRec,evHeld,fedCover,stateEconTip,econBin,stateAmt};
 })();
@@ -18401,10 +18548,12 @@ const PDX_ASKS={
  "aoc.5.0":["Whose Streets?", "", "He will try to stop the count, and the courts are slow. A full square is quicker."],
  "cuomo.1.0":["An Ounce of Prevention", "Put $1 billion for local health departments in the first virus bill", "If the new virus gets here, county nurses will be the ones tracing it. Many of their offices never recovered from 2008."],
  "cuomo.2.0":["Washington to States: Drop Dead", "Put federal aid to the states in the next law", "Governors cannot print money. Cuomo and Larry Hogan, one from each party, have asked for the same sum, and they want it before the layoffs start."],
+ "cuomo.2.1":["Must-See TV", "Put him forward as the face of our response", "Half the country has lunch with Andrew Cuomo. He would like us to say on the air that he speaks for us. The man in the basement in Delaware would like us not to."],
  "cuomo.3.0":["Take the Money and Run", "If the President signs his own orders, help states draw the money", "It may be a poor way to run a country, but the unemployed cannot cash a principle."],
  "cuomo.4.0":["Check It Twice", "Back the governors' own review of any vaccine approved before the election", "The President wants a vaccine by Election Day. Our governors would like somebody other than the President to say that it works."],
  "newsom.1.0":["In Case of Emergency", "Put the CDC's rapid-response fund in the first virus bill", "An outbreak will not wait for an appropriations hearing. The CDC needs money it can spend on the day it is needed."],
  "newsom.2.0":["California Dreaming", "Put federal aid to the states in the next law", "California has shut itself down for the good of the country. The country can help with the bill."],
+ "newsom.2.1":["Return to Sender", "Back his order to mail every California voter a ballot", "Newsom means to send a ballot to twenty million people who have not asked for one. The President will call it fraud, and Newsom would like us standing beside him when he does."],
  "newsom.3.0":["Fresno Is Not San Francisco", "Send money for safe schools and leave the call to the districts", "Fresno is not San Francisco. Give both of them the money, and let each decide when it is safe."],
  "newsom.4.0":["A Second Opinion", "Back the governors' own vaccine reviews", "People will ask whether to trust it. We should have an answer that does not depend on the President."],
  "whitmer.1.0":["The Last Word", "Give her the party's reply to the State of the Union", "Someone must speak for us on the night of the President's address. Governor Whitmer won Michigan two years after he did. Put her on the air."],
@@ -20446,7 +20595,7 @@ function seasonScreen(){ const D=S.draft, ch=S.ch, per=rpPer();
 function rpShow(k){ const f=ROST[k].fac; RP.fac=f; RP.open=k; PG7[`season${S.ch}|${f}`]=Math.floor(rpAsks(f).indexOf(k)/rpPer()); renderAll(); }
 document.getElementById("screen").addEventListener("click",e=>{ if(!draftOn()) return; const o=e.target.closest("[data-rpopen]"), f=e.target.closest("[data-rpfac]");
   if(o) rpShow(o.dataset.rpopen); else if(f){ RP.fac=f.dataset.rpfac; RP.open=null; renderAll(); } });
-const F4_VERSION="2026-12-23 · 5c2cb03";
+const F4_VERSION="2026-12-23 · eea4fb8";
  
  
  
@@ -20612,7 +20761,7 @@ Object.assign(window.__L2020,{money:{dncMonth,planOf,planSet,planRec,moneyCauses
             </div>
           </div>
           <div class="fd-map" id="fdMap"></div>
-          <div class="fd-footer"><button type="button" data-credits="1">Credits</button>Version 2026-12-23 · 5c2cb03</div>
+          <div class="fd-footer"><button type="button" data-credits="1">Credits</button>Version 2026-12-23 · eea4fb8</div>
         </section>
         <section id="fdSettingsPage" class="fd-settings" hidden>
           <h2 id="fdSettingsHeading">Settings</h2><p class="fd-intro">Changes apply immediately and are remembered in this browser.</p>
