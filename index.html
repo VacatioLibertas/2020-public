@@ -1407,7 +1407,7 @@ nav.l3tabs .l3tab,html .l4tabs button[aria-pressed]{font-weight:600}
     <p class="kicker" id="menuChapter">Season One · Winter · January 16 to March 13, 2020</p>
     <h2 id="menuTitle">The Long 2020</h2>
     <p class="who">You are <b>the Democratic Party</b></p>
-    <p class="note">Version 2026-12-23 · eea4fb8</p>
+    <p class="note">Version 2026-12-24 · 1d5b5d0</p>
     <p class="note" id="menuDate"></p>
     <div class="menulist">
       <button class="btn play" data-menu="resume" id="menuResume">Resume</button>
@@ -9974,6 +9974,7 @@ function rates(){
     if(t>=MK_END){ const mo=iso(t).slice(0,7), dl=(m5Other(mo,false)-m5Other(mo,true))*m5LegalShare(mo)/n; if(Math.abs(dl)>1e-6) add("strain",dl<0?"Fewer lawyers for the count":"More lawyers for the count",-M5_LAW_STRAIN*dl); } }    
    
   { const G=WM.gvRates(); for(const f of ["prog","main","mod"]) addSt(f,G.fac[f]>0?"Their governors like our line":"Their governors dislike our line",G.fac[f]);
+    add("enth","The governors stand together",G.pledge);
     if(G.hot){ add("enth","We opened states with full hospitals",-.01*G.hot); addSt("prog","We opened states with full hospitals",-.004*G.hot); } }
    
   add("capital","Routine favors owed to the leadership",.08);
@@ -17399,7 +17400,8 @@ function recBuild(){ if(RI) return RI; RI={}; const K=CUMKEYS, n=K.length;
   return RI; }
 const sRec=(R,i)=>i<0?1:1-R.cum[i]/R.N;
 const hf=L=>1+VT.hosp*(clamp((L-.25)/.5,0,1)+(L>1?.5*Math.log(L):0));
-function hospKi(a,i,x21){ if(!VT.on.hosp||!x21||i<0) return 1; const R=recBuild()[a]; if(!R||!R.peak) return 1; const L=R.d7[i]/R.peak; return hf(L*Math.exp(x21))/hf(L); }
+function hospKi(a,i,x21){ if(!VT.on.hosp||i<0) return 1; const sup=supOn(a,T(CUMKEYS[i]+"T12:00")); if(!x21&&!sup) return 1; const R=recBuild()[a]; if(!R||!R.peak) return 1;
+  const L=R.d7[i]/R.peak, h=hf(L*Math.exp(x21)); return (sup?1+(h-1)*(1-B3T.buy.hosp):h)/hf(L); }
  
 const THREADS=[["bill_statesShort",.003,"03-06","04-30"],["bill_cdcShort",.002,"03-06","04-30"],["bill_noLaw",.004,"03-13","05-15"],["ffcra_noLeave",.003,"03-18","06-30"],
  ["ffcra_leaveUI",.001,"03-18","06-30"],["ffcra_leaveAll",-.002,"03-18","06-30"],["ffcra_freeTreatment",-.001,"03-18","06-30"],["cares_hospShort",.002,"03-27","05-31"],["cares_leaveAll",-.002,"03-27","06-30"],
@@ -17432,7 +17434,7 @@ function day(dt){ ensure(); const t=S.t, cf=S.cf; if(t<D("03-01")) return;
     if(xi&&R&&ix>=0&&VT.on.imm){ const sr=sRec(R,ix); imm=(VT.im??1)*Math.log(Math.max(VT.sfl,sr-xi/R.N)/Math.max(VT.sfl,sr))/VT.tg;     }
     if(VT.on.caut&&x>0&&R&&ix>=0){ const Dr=R.inf[ix]*IFR(t)/R.N*1e5; cau=-(aw(Dr*Math.exp(x))-aw(Dr))/VT.tg; const pe=plEff(); if(pe<1) cau*=1-H2V.cau*(1-pe)/4; }
     if(o&&o.mask!==undefined){ m0=maskOff(a,t-dt*DAY); m1=maskOff(a,t); }
-    x+=dt*(-k*dl+thr+imm+cau)+(m1-m0)+evJump(a)+plJump(a,dt); if(x<VT.xmin) x=VT.xmin; if(Math.abs(x)<1e-4) x=0;    
+    x+=dt*(-k*dl+thr+imm+cau)+(m1-m0)+evJump(a)+plJump(a,dt)+supJump(a,dt); if(x<VT.xmin) x=VT.xmin; if(Math.abs(x)<1e-4) x=0;    
     if(x) cf.d[a]=x; else delete cf.d[a];
      
     if(R&&ix>=0&&(x||xi)){ xi+=dt*R.inf[ix]*(Math.exp(x)-1); xi=clamp(xi,-R.cum[ix],(sRec(R,ix)-VT.sfl)*R.N); }
@@ -17975,7 +17977,7 @@ function act(a,kind,quiet){ if(!GOVS[a]||!["close","hold","reopen","mask","evict
 
 
 
-const GV={line:4,mask:3,ev:3,point:.2,loy:.02/7,trust:.05,green:2,facts:{rise:.05,full:.4,room:.2,late:.3,jobs:6},lapse:5};
+const GV={line:4,mask:3,ev:3,point:.2,loy:.02/7,trust:.05,green:2,facts:{rise:.05,full:.4,room:.2,late:.3,jobs:6},lapse:5,supRate:.1};
 const GOV_WING={NJ:"prog",WA:"prog",OR:"prog",MT:"mod",LA:"mod",KS:"mod",KY:"mod",DE:"mod",RI:"mod"};    
 const LINE_AGAIN=14*DAY, LINE_ASKS={lock:["close","hold","reopen","tighten","tihold","tilift"],mask:["mask"],ev:["evict"]};
 function lineNow(){ return (S.cf&&S.cf.line)||{no:{},seen:{}}; }
@@ -17996,6 +17998,7 @@ const gvStood=id=>(GV_STAND[id]||[]).filter(([p,o])=>S.places[p]&&S.places[p].st
  
 function gvRows(a,t){ t=t||S.t; const out=[], k=lineNow().lock, id=compactOf(a);
   if(k&&gvAsked(a,t)) for(const [n,v] of gvFacts(a,t)) out.push([n,k==="reopen"?-v:v]);
+  if(k==="hold"&&gvAsked(a,t)&&b3Bound(a,"std")) out.push(["Our reopening standard",B3T.std.hold]);
   if(Object.entries(GV_STATES).some(([b,ids])=>lawHas(b,ids))) out.push(["We passed money for the states",1]);
   if(id&&gvStood(id).length) out.push([`We stood by ${id==="ne"?"the Northeast":id==="west"?"the West":"the Midwest"}`,1]);
   if(B3R[a]){ if(S.flags.hoganPraised) out.push(["We praised Larry Hogan",1]); if(S.flags.hoganContrast) out.push(["We used Larry Hogan",-1]); }
@@ -18016,15 +18019,16 @@ function favPay(){ const L=S.cf&&S.cf.line; if(!L||!L.fav||S.ended) return; cons
   let sum=0; for(const [a,v] of L1){ if(v>left+1e-9||S.meters.capital<sum+v) continue; P[a]={v,to:t+LINE_AGAIN}; left-=v; sum+=v; }
   if(sum) applyFx({capital:-Math.round(sum*10)/10},false,"Favors for our governors"); }
  
-function gvRates(){ const o={fac:{prog:0,main:0,mod:0},hot:0}; if(!S.cf||S.ch<2) return o;
+function gvRates(){ const o={fac:{prog:0,main:0,mod:0},hot:0,pledge:0}; if(!S.cf||S.ch<2) return o;
   for(const a in GOVS) o.fac[GOV_WING[a]||"main"]+=GV.loy*govScore(a);
   if(lineNow().lock==="reopen") o.hot=Object.keys(GOVS).filter(a=>hospLoad(a,S.t)>=GV.facts.full).length;
+  o.pledge=B3T.pl.enth*Object.keys(COMPACTS).filter(id=>b3Done(id,"pl")).length;
   return o; }
 
 
 
-const B3T={buy:{n:"Shared purchasing",s:"Buy supplies together",mod:.5,bip:1,cf:-.03},std:{n:"A common reopening standard",s:"One reopening standard",mod:1,bip:2},
-  pl:{n:"A pledge to stand together",s:"Stand against Washington",mod:1.5,bip:3,pat:10,strain:2,mobR:1}};
+const B3T={buy:{n:"Shared purchasing",s:"Buy supplies together",mod:.5,bip:1,cf:-.08,hosp:.3},std:{n:"A common reopening standard",s:"One reopening standard",mod:1,bip:2,hold:1},
+  pl:{n:"A pledge to stand together",s:"Stand against Washington",mod:1.5,bip:3,pat:10,strain:2,mobR:1,unity:2,enth:.04}};
 const B3LEAD={ne:"cuomo",west:"newsom",mw:"whitmer"}, B3TRUST=35;    
 const b3Last=id=>ROST[B3LEAD[id]].n.split(" ").pop();
 const b3Done=(id,k)=>!!(S.b3&&S.b3.dp&&S.b3.dp[id]&&(S.b3.dp[id][k]||[]).length);
@@ -18051,32 +18055,50 @@ function b3State(id,k){ const C=COMPACTS[id], K=Object.keys(B3T), prev=K[K.index
   if(n<need) return {txt:n?`Only ${n} of ${m} will sign`:"None of them will sign",deed};
   return {open:true,deed,promise:!D.own.length,txt:D.own.length?`${n} of ${m} will sign`:`${n} of ${m} sign, for our promise kept`}; }
 function b3RepBip(id,k){ const C=COMPACTS[id]; return B3T[k].bip*(C.m.some(a=>!GOVS[a])&&S.flags.hoganPraised?.5:1); }
-function b3DeepTip(id,k){ const C=COMPACTS[id], v=B3T[k], st=b3State(id,k), D=b3Deeds(id,k), last=b3Last(id), need=gvNeed(id), tick=(s,on)=>`<li><i class="bx${on?" yes":""}"></i><span>${s}</span></li>`;
-  const what=k==="buy"?"Tests, masks and gowns, bought as one market.":k==="std"?"One rule of cases and hospital beds for opening up.":"No federal order on reopening, and no federal agents, without the governors' word.";
-  const has=x=>D.own.includes(x), kept=tick(`A promise kept to ${last}`,D.kept.length);
-  const ways=k==="buy"?tick("More money for states, hospitals or tests in a relief law than the negotiators offered",D.own.length)
-    :k==="std"?tick(`${need} members keep their orders longer because we asked`,has("line:hold"))+tick(`${need} members order masks because we asked`,has("line:mask")):tick("We stand by one of its governors in public",D.own.length);
-  const out=C.m.filter(a=>!gvWith(a));
-  return ttHead(v.s,null,null,C.n)+`<p>${what}</p>`+(st.done?`<p>${S.b3.dp[id][k].map(stName).join(", ")}</p>`:`<div class="tipsection">One of these</div><ul class="pbx">${ways+kept}</ul><div class="tipsection">And</div><ul class="pbx">${tick(`${last} trusts us`,b3Trusted(id))}${tick(`${need} of its ${C.m.length} governors are with us`,C.m.length-out.length>=need)}</ul>${out.length?`<p>Against: ${out.map(stName).join(", ")}</p>`:""}`)
-    +(st.done?"":fogHTML(writtenEffects({facU:{mod:-v.mod},bip:-b3RepBip(id,k)}))); }
+ 
+const b3Pct=x=>`${x>0?"+":"−"}${Math.round(Math.abs(x)*100)}%`;
+function b3Pay(id,k){ const v=B3T[k], fx={facU:{mod:-v.mod},bip:-b3RepBip(id,k)}; if(k==="pl") Object.assign(fx,{unity:v.unity,strain:v.strain,mobR:v.mobR});
+  const one=r=>{ const x=parseFloat(String(r[1]).replace("−","-")); return Math.abs(x)<.095?null:[r[0],sgn(x,1),r[2]]; };
+  const rows=exactRows(writtenEffects(fx)).map(one).filter(Boolean), own=k==="buy"?[["New cases there",b3Pct(Math.exp(v.cf)-1),1],["Deaths where wards are full",b3Pct((hf(.75)-1)*-v.hosp/hf(.75)),1]]
+    :k==="std"?[["Each governor, while we Hold",sgn(v.hold),1]]:[["Enthusiasm, a week",sgn(v.enth*7,1),1],["Its governors' patience with us",sgn(v.pat),1]];
+  return {gain:[...own,...rows.filter(r=>r[2]>0)],cost:rows.filter(r=>r[2]<=0)}; }
+function b3DeepTip(id,k){ const C=COMPACTS[id], v=B3T[k], st=b3State(id,k), D=b3Deeds(id,k), need=gvNeed(id), P=b3Pay(id,k), tick=(s,on)=>`<li><i class="bx${on?" yes":""}"></i><span>${s}</span></li>`, has=x=>D.own.includes(x);
+  const ways=k==="buy"?tick("Pass the states, hospitals or tests more than was offered",D.own.length)
+    :k==="std"?tick(`${need} members keep their orders for us`,has("line:hold"))+tick(`${need} members order masks for us`,has("line:mask")):tick("Stand by one of its governors",D.own.length);
+  const out=C.m.filter(a=>!gvWith(a)), short=!st.done&&S.t>=T(C.from+"T00:00")&&C.m.length-out.length<need;
+  return ttHead(v.s)+(st.done?`<p>${S.b3.dp[id][k].map(stName).join(", ")}</p>`:`<div class="tipsection">One of these</div><ul class="pbx">${ways+tick(`Keep a promise to ${b3Last(id)}`,D.kept.length)}</ul>${short?`<p>Against: ${out.map(stName).join(", ")}</p>`:""}`)
+    +`<div class="tipsection">While it lasts</div>${explanationRows(P.gain)}`+(st.done?"":`<div class="tipsection">Price</div>${explanationRows(P.cost)}`); }
 function b3Deepen(id,k){ const C=COMPACTS[id], v=B3T[k], t=S.t, st=b3State(id,k); if(!st.open) return;
   S.b3=S.b3||{}; const B=S.b3, dp=B.dp=B.dp||{}, d=dp[id]=dp[id]||{}; const before=effectSnapshot();
   ((B.used=B.used||{})[id]=B.used[id]||[]).push(st.deed);
   applyFx({facU:{mod:-v.mod},bip:-b3RepBip(id,k)},false,C.n+": "+v.n);
   const join=gvIn(id), out=C.m.filter(a=>!join.includes(a)); d[k]=join;
   if(!S.flags.govTrack) S.flags.govTrack=iso(t);
-  if(k==="buy") applyFx({cf:Object.fromEntries(join.map(a=>[a,v.cf]))},false,C.n+": "+v.n);
-  if(k==="pl"){ for(const a of join) S.cf.pat[a]=Math.min(60,patience(a)+v.pat); applyFx({strain:v.strain,mobR:v.mobR},false,C.n+": "+v.n); }
+  if(k==="buy") b3Supply();
+  if(k==="pl"){ const G=(B.gave||={})[id]={pat:{},facU:{}}, u0={...S.facU};
+    for(const a of join){ const p=patience(a); S.cf.pat[a]=Math.min(60,p+v.pat); G.pat[a]=S.cf.pat[a]-p; }
+    applyFx({unity:v.unity},false,C.n+": "+v.n); for(const f in S.facU) G.facU[f]=S.facU[f]-(u0[f]||0);
+    applyFx({strain:v.strain,mobR:v.mobR},false,C.n+": "+v.n); }
   const lc=v.n.replace(/^A /,"a ").replace(/^Shared/,"shared");
   S.wire.push({kind:"news",id:"b3dp"+id+k+t,at:t,head:`${C.n} agrees to ${lc}`,place:C.n,loc:C.m[0],tier:2,cat:"governors",effects:measuredEffects(before),
     body:`${join.map(stName).join(", ")} will do it together${out.length?`, and ${out.map(stName).join(", ")} will not`:""}.${k==="pl"?" The President says that his authority is total, and that they ought to know it.":""}`,
     record:k==="buy"?"On May 3, 2020 the Northeast's seven states agreed to buy protective equipment and tests together.":k==="std"?"The Western States Pact's governors agreed on shared principles for reopening on April 13, 2020; the compacts set no binding standard.":"Counterfactual: no compact pledged to stand together against federal orders in 2020."});
   renderAll(); }
  
+function b3Supply(){ const P=S.cf.sup||{}, t=S.t; for(const id in COMPACTS) for(const a of COMPACTS[id].m){ const L=P[a]||[], on=b3Bound(a,"buy"), z=L[L.length-1], was=!!z&&z[1]==null; if(on===was) continue;
+    if(on) L.push([t,null]); else z[1]=t; P[a]=L; S.cf.sup=P; } }
+const supOn=(a,t)=>!!(S.cf&&S.cf.sup&&S.cf.sup[a]||[]).some(x=>t>=x[0]&&(x[1]==null||t<x[1]));
+function supJump(a,dt){ const M=S.cf.sm||{}, cur=M[a]||0, tgt=b3Bound(a,"buy")?B3T.buy.cf:0; if(!tgt&&!cur) return 0;
+  const nx=cur+(tgt-cur)*Math.min(1,GV.supRate*dt); if(Math.abs(nx)<1e-4) delete M[a]; else M[a]=nx; S.cf.sm=M; return (M[a]||0)-cur; }
+ 
+function b3Unpledge(id,why){ const G=S.b3.gave&&S.b3.gave[id]; if(!G) return; delete S.b3.gave[id];
+  for(const a in G.pat) S.cf.pat[a]=Math.max(0,patience(a)-G.pat[a]); applyFx({facU:Object.fromEntries(Object.entries(G.facU).map(([f,x])=>[f,-x]))},false,why); }
+ 
 function b3Hold(){ const dp=S.b3&&S.b3.dp; if(!dp) return; for(const id in dp){ if(!["buy","std","pl"].some(k=>b3Done(id,k))) continue; const C=COMPACTS[id], need=gvNeed(id);
     const lost=gvIn(id).length<need, broke=!lost&&b3Done(id,"std")&&lineNow().lock==="reopen"&&C.m.filter(a=>b3Curve(a,gvMonday(S.t))>GV.facts.rise).length>=need; if(!lost&&!broke) continue;
     const L=((S.b3.lost||={})[id]||=[]); for(const k of lost?Object.keys(dp[id]):["std","pl"]) if(b3Done(id,k)&&!L.includes(k)) L.push(k);
     if(lost) delete dp[id]; else { delete dp[id].std; delete dp[id].pl; }
+    b3Supply(); b3Unpledge(id,C.n+" falls out");
     if(S.ch===2&&!Object.keys(dp).some(x=>Object.values(dp[x]).some(l=>l.length))) delete S.flags.govTrack;
     const lead=B3LEAD[id], head=lost?`${C.n} falls apart`:`${C.n} tears up its standard`;
     S.wire.push({kind:"news",id:"b3x"+id+S.t,at:S.t,head,place:C.n,loc:C.m[0],tier:1,cat:"governors",effects:gone(lead)?undefined:applyFx({loyal:{[lead]:-GV.lapse}},false,head),
@@ -18109,7 +18131,7 @@ function lineRun(){ const L=S.cf&&S.cf.line; if(!L||S.ch<2||S.ended||!(L.lock||L
   S.wire.push({kind:"news",id:"line"+t,at:t,head,effects:measuredEffects(before),place:"State capitols",loc:n?yes[K[0]][0]:[...no][0],tier:2,cat:"governors",
     body:[...K.map(k=>`${who(yes[k])} will ${LINE_DID[k]}.`),no.size?`${who([...no])} will not do as asked.`:""].join(" ").trim(),record:"An action taken in this timeline."}); }
  
-function govDay(dt){ favPay(); lineRun(); if(S.ch<2||S.ended) return; b3Hold(); b3Warm(dt); }
+function govDay(dt){ favPay(); lineRun(); if(S.ch<2||S.ended) return; b3Hold(); b3Supply(); b3Warm(dt); }
  
 const lineCost=(k,v)=>v||k==="lock"?LINE_COST[k]:0;
 function lineSet(k,v){ ensure(); if(!(k in LINE_COST)||S.ch<2||S.ended) return; const L=S.cf.line ||= {no:{},seen:{}}; if((L[k]||0)===v) return;
@@ -20595,7 +20617,7 @@ function seasonScreen(){ const D=S.draft, ch=S.ch, per=rpPer();
 function rpShow(k){ const f=ROST[k].fac; RP.fac=f; RP.open=k; PG7[`season${S.ch}|${f}`]=Math.floor(rpAsks(f).indexOf(k)/rpPer()); renderAll(); }
 document.getElementById("screen").addEventListener("click",e=>{ if(!draftOn()) return; const o=e.target.closest("[data-rpopen]"), f=e.target.closest("[data-rpfac]");
   if(o) rpShow(o.dataset.rpopen); else if(f){ RP.fac=f.dataset.rpfac; RP.open=null; renderAll(); } });
-const F4_VERSION="2026-12-23 · eea4fb8";
+const F4_VERSION="2026-12-24 · 1d5b5d0";
  
  
  
@@ -20761,7 +20783,7 @@ Object.assign(window.__L2020,{money:{dncMonth,planOf,planSet,planRec,moneyCauses
             </div>
           </div>
           <div class="fd-map" id="fdMap"></div>
-          <div class="fd-footer"><button type="button" data-credits="1">Credits</button>Version 2026-12-23 · eea4fb8</div>
+          <div class="fd-footer"><button type="button" data-credits="1">Credits</button>Version 2026-12-24 · 1d5b5d0</div>
         </section>
         <section id="fdSettingsPage" class="fd-settings" hidden>
           <h2 id="fdSettingsHeading">Settings</h2><p class="fd-intro">Changes apply immediately and are remembered in this browser.</p>
